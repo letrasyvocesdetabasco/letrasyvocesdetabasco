@@ -1,0 +1,29 @@
+{
+  "precio_boleto": 100,
+  "meta_boletos": 100,
+  "premio_principal": "Colección Completa del Fondo Editorial LVT (Obras Impresas y Antologías) + Reconocimiento de Mecenas Cultural",
+  "fecha_sorteo": "Enlace directo con el Sorteo Mayor de la Lotería Nacional (Diciembre 2026)",
+  "boletos_ocupados": {
+    "00": {
+      "estado": "Pagado"
+    },
+    "01": {
+      "estado": "Pagado"
+    },
+    "05": {
+      "estado": "Apartado"
+    },
+    "07": {
+      "estado": "Pagado"
+    },
+    "13": {
+      "estado": "Apartado"
+    },
+    "24": {
+      "estado": "Pagado"
+    },
+    "77": {
+      "estado": "Apartado"
+    }
+  }
+}
