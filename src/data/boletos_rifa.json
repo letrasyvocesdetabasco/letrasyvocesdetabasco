@@ -24,32 +24,11 @@
     }
   ],
   "boletos_ocupados": {
-    "1": {
+    "50": {
       "estado": "Pagado",
       "numeros": [
-        "00",
-        "50"
-      ]
-    },
-    "5": {
-      "estado": "Apartado",
-      "numeros": [
-        "04",
-        "54"
-      ]
-    },
-    "12": {
-      "estado": "Pagado",
-      "numeros": [
-        "11",
-        "61"
-      ]
-    },
-    "25": {
-      "estado": "Apartado",
-      "numeros": [
-        "24",
-        "74"
+        "49",
+        "99"
       ]
     }
   }
