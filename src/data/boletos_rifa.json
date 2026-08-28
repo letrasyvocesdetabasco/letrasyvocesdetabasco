@@ -105,15 +105,10 @@
     }
   ],
   "boletos_ocupados": {
-    "8": {
-      "estado": "Apartado",
-      "num1": "07",
-      "num2": "57"
-    },
-    "10": {
+    "3": {
       "estado": "Pagado",
-      "num1": "09",
-      "num2": "59"
+      "num1": "02",
+      "num2": "52"
     }
   }
 }
