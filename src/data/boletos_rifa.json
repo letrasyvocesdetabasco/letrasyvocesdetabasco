@@ -104,5 +104,11 @@
       ]
     }
   ],
-  "boletos_ocupados": {}
+  "boletos_ocupados": {
+    "5": {
+      "estado": "Apartado",
+      "num1": "04",
+      "num2": "54"
+    }
+  }
 }
