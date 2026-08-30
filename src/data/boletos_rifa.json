@@ -104,11 +104,5 @@
       ]
     }
   ],
-  "boletos_ocupados": {
-    "6": {
-      "estado": "Pagado",
-      "num1": "05",
-      "num2": "55"
-    }
-  }
+  "boletos_ocupados": {}
 }
