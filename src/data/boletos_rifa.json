@@ -111,7 +111,7 @@
       "num2": "54"
     },
     "10": {
-      "estado": "Pagado",
+      "estado": "Apartado",
       "num1": "09",
       "num2": "59"
     },
@@ -119,6 +119,11 @@
       "estado": "Pagado",
       "num1": "03",
       "num2": "53"
+    },
+    "7": {
+      "estado": "Apartado",
+      "num1": "06",
+      "num2": "56"
     }
   }
 }
