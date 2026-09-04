@@ -124,6 +124,11 @@
       "estado": "Pagado",
       "num1": "07",
       "num2": "57"
+    },
+    "10": {
+      "estado": "Apartado",
+      "num1": "09",
+      "num2": "59"
     }
   }
 }
