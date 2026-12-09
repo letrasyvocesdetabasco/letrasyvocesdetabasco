@@ -18,7 +18,8 @@ import LeerEnLinea from '../components/sitio/LeerEnLinea.astro';
 import { MESA_DIRECTIVA, cargo } from '../lib/personas';
 
 const P = ANIMALIA.presentacion;
-const tabasco = ESCRITORES.filter((x) => x.bloque === 'tabasquenos').slice(0, 10);
+// En la portada van primero los tabasqueños que sí tienen retrato; los que no, siguen en el directorio completo.
+const tabasco = ESCRITORES.filter((x) => x.bloque === 'tabasquenos' && !x.foto.includes('placeholder')).slice(0, 10);
 const libros = CATALOGO_EDITORIAL.filter((l) => l.portadaImg).slice(0, 5);
 const rifa = resumen();
 const gorostiza = porId('jose-gorostiza');
@@ -44,7 +45,7 @@ const agenda = [
 ].filter((e) => e.iso >= hoy).sort((a, b) => a.iso.localeCompare(b.iso)).slice(0, 4);
 const areas = [
   { href: '/taller-literario', titulo: 'Taller literario', texto: 'Cada sábado en la Librería Universitaria UJAT. Narrativa, poesía, ensayo y crónica en 24 sesiones. Sin costo y sin requisitos.', dato: `${TOTAL_SESIONES} sesiones`, img: '/assets/galeria/web/evento_cacao_04.webp' },
-  { href: '/escritores-ilustres', titulo: 'Escritores ilustres', texto: `${ESCRITORES.length} fichas con vida, obra y citas con fuente: Tabasco, México y el mundo.`, dato: `${ESCRITORES.length} autores`, img: '/assets/galeria/web/presentacion_tardes_opalos_autores.webp' },
+  { href: '/escritores-ilustres', titulo: 'Escritores ilustres', texto: `${ESCRITORES.length} fichas con vida, obra y citas con fuente: Tabasco, México y el mundo.`, dato: `${ESCRITORES.length} autores`, img: '/assets/ilustres/carlos_pellicer.webp', pos: 'object-[50%_18%]', alt: 'Carlos Pellicer' },
   { href: '/sala-de-lectura', titulo: 'Sala de lectura', texto: 'Poemas, sonetos y relatos de dominio público para leer completos, con tipografía cuidada y texto del día.', dato: `${LECTURAS.length} textos`, img: '/assets/galeria/web/presentacion_tardes_opalos_grupal.webp' },
   { href: '/audioteca', titulo: 'Audioteca', texto: 'Lírica y narrativa en la voz de sus autores y de los miembros de la Sociedad. Escucha mientras lees.', dato: `${PISTAS.length} grabaciones`, img: '/assets/galeria/web/presentacion_leyendas_voces_grupal.webp' },
 ];
@@ -67,30 +68,30 @@ const areas = [
           <p class="etiqueta">Presentación editorial y lectura en línea</p>
           <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.02] text-tinta sm:text-5xl">Animalia <span class="font-serif font-medium italic text-naranja-tinta dark:text-naranja">Literaria</span></h2>
           <p class="mt-3 font-serif text-xl italic text-grafito">«{P.lema}»</p>
-          <p class="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-grafito">
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-grafito">
             {TEXTOS_ANIMALIA.length} textos de {AUTORES_ANIMALIA.length} autores sobre el jaguar, el manatí, el coyote y las criaturas que nos acompañan. Ya puedes leer la antología completa en pantalla de forma gratuita (solo lectura, sin descarga).
           </p>
 
           <dl class="mt-6 grid gap-3 border-y border-linea py-5 sm:grid-cols-3 sm:gap-6">
             <div>
-              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Fecha y hora</dt>
-              <dd class="mt-1 font-display text-base font-bold text-naranja-tinta dark:text-naranja">{P.diaSemana} 11 de dic · {P.hora}</dd>
+              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Fecha y hora</dt>
+              <dd class="mt-1 font-display text-lg font-bold text-naranja-tinta dark:text-naranja">{P.diaSemana} 11 de dic · {P.hora}</dd>
             </div>
             <div>
-              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Sede · {P.acceso}</dt>
-              <dd class="mt-1 font-display text-base font-bold text-tinta">{P.sede}</dd>
-              <dd class="text-xs text-grafito">Av. 27 de Febrero 626, Centro</dd>
+              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Sede · {P.acceso}</dt>
+              <dd class="mt-1 font-display text-lg font-bold text-tinta">{P.sede}</dd>
+              <dd class="text-[0.95rem] text-grafito">Av. 27 de Febrero 626, Centro</dd>
             </div>
             <div>
-              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Lectura digital</dt>
-              <dd class="mt-1 font-display text-base font-bold text-tinta">133 páginas en línea</dd>
-              <dd class="text-xs text-grafito">Solo lectura · sin descarga</dd>
+              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Lectura digital</dt>
+              <dd class="mt-1 font-display text-lg font-bold text-tinta">133 páginas en línea</dd>
+              <dd class="text-[0.95rem] text-grafito">Solo lectura · sin descarga</dd>
             </div>
           </dl>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href={ANIMALIA.lector} class="boton-primario !min-h-[50px] !px-7">Leer el libro en línea</a>
-            <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[50px] !px-6">Programa del 11 de dic</a>
+            <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[50px] !px-6" data-vence={P.fechaIso}>Programa del 11 de dic</a>
             <a href={ANIMALIA.ficha} class="boton-contorno !min-h-[50px] !px-6">Índice y autores</a>
             <a href={P.mapa} target="_blank" rel="noopener" class="enlace ml-1 text-sm">Cómo llegar ↗</a>
           </div>
@@ -172,7 +173,7 @@ const areas = [
     <div class="mt-12 grid gap-5 md:grid-cols-6">
       {areas.map((a, i) => (
         <a href={a.href} class:list={['tarjeta-foto aparece group block min-h-[22rem] text-white', i === 0 ? 'md:col-span-4 md:min-h-[30rem]' : i === 1 ? 'md:col-span-2 md:min-h-[30rem]' : 'md:col-span-3']} style={`--i:${i}`}>
-          <img src={a.img} alt="" loading="lazy" class="grayscale group-hover:grayscale-0" />
+          <img src={a.img} alt={(a as any).alt ?? ''} loading="lazy" class:list={['grayscale group-hover:grayscale-0', (a as any).pos]} />
           <div class="flex h-full flex-col justify-between p-7 sm:p-8">
             <span class="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur">{a.dato}</span>
             <div>
@@ -242,25 +243,15 @@ const areas = [
         <div><p class="etiqueta">En video · Literatura animada al óleo</p><h2 class="titular-l mt-4 max-w-[20ch]">Clásicos que cobran vida, pintados a mano</h2></div>
         <div class="flex flex-wrap gap-3"><a href="/videos" class="boton-oscuro">Ver la videoteca</a><a href={CANAL_YOUTUBE.suscribirse} target="_blank" rel="noopener" class="boton-contorno">Suscribirme al canal</a></div>
       </div>
-      <a href="/accidente-desafortunado" class="papel-fino group mt-10 grid items-center gap-6 overflow-hidden transition duration-500 hover:border-naranja/60 sm:grid-cols-[1.15fr_1fr]">
-        <img src="/assets/videos/IIZoSVpLN7M_640.webp" alt="Accidente Desafortunado, cortometraje animado" width="640" height="360" loading="lazy" class="h-full w-full object-cover" />
-        <div class="p-6 sm:p-8">
-          <p class="etiqueta">Cortometraje animado · ya disponible</p>
-          <h3 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">Accidente Desafortunado</h3>
-          <p class="mt-3 font-serif italic text-grafito">«Nací a los 14 años de edad, y fui un accidente.»</p>
-          <p class="mt-2 text-sm text-grafito">Obra animada de Juan David Pérez Cabrera, basada en su cuento de la antología «Animalia Literaria».</p>
-          <span class="boton-primario mt-5 inline-flex">Ver el cortometraje</span>
-        </div>
-      </a>
       <div class="mt-10 grid gap-8 lg:grid-cols-2">
         {VIDEOS_LVT.map((v, i) => (
           <article class="aparece" style={`--i:${i}`}>
             <VideoYouTube id={v.id} titulo={`${v.titulo} · ${v.autorObra}`} miniatura={v.miniaturaChica} duracionSegundos={v.duracionSegundos} />
             <div class="mt-5 flex items-start justify-between gap-4">
               <div><p class="text-xs font-semibold uppercase tracking-[0.12em] text-naranja-tinta">{v.formato} · {v.autorObra}</p><h3 class="mt-1 font-serif text-3xl font-medium italic leading-tight">{v.titulo}</h3></div>
-              <a href={`/videos#${v.id}`} class="mt-1 shrink-0 text-sm font-semibold text-naranja-tinta hover:underline">Detalles →</a>
+              <a href={v.id === 'IIZoSVpLN7M' ? '/accidente-desafortunado' : `/videos#${v.id}`} class="mt-1 shrink-0 text-base font-semibold text-naranja-tinta hover:underline">Detalles →</a>
             </div>
-            <p class="mt-2 line-clamp-2 text-grafito">{v.sinopsis}</p>
+            <p class="mt-2 line-clamp-3 text-lg text-grafito">{v.sinopsis}</p>
           </article>
         ))}
       </div>

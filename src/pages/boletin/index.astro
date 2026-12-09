@@ -60,7 +60,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
         <div class="mt-10 pieza flex flex-wrap items-center justify-between gap-6 p-7">
           <div>
             <p class="font-display text-xl font-bold">El primer número está en preparación</p>
-            <p class="mt-1 text-grafito">{proximo ? `Saldrá en ${proximo.mes}${proximo.fechaEnvio ? `, la primera semana de ${MESES[Number(proximo.fechaEnvio.slice(5, 7)) - 1]}` : ''}.` : 'Muy pronto.'} Suscríbete y llegará a tu correo.</p>
+            <p class="mt-1 text-grafito">{proximo && proximo.fechaEnvio && proximo.fechaEnvio >= new Date().toISOString().slice(0, 10) ? `Saldrá en ${proximo.mes}, la primera semana de ${MESES[Number(proximo.fechaEnvio.slice(5, 7)) - 1]}.` : 'Todavía no tiene fecha de salida.'} Suscríbete y llegará a tu correo.</p>
           </div>
           <a href="#" data-subir class="boton-oscuro">Suscribirme</a>
         </div>

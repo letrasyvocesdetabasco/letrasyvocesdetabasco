@@ -106,7 +106,9 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? [org, ...jsonLd] : [org, jsonLd]) :
         const f = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`; };
         f(); window.addEventListener('scroll', f, { passive: true });
       }
-      document.addEventListener('astro:page-load', () => { revelar(); contadores(); progreso(); });
+      // Oculta lo que anuncia una fecha que ya pasó: data-vence="AAAA-MM-DD" deja de verse al día siguiente (hora de Tabasco).
+      function vencidos() { const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date()); document.querySelectorAll('[data-vence]').forEach((e) => { if (hoy > e.getAttribute('data-vence')) e.setAttribute('data-vencido', ''); }); }
+      document.addEventListener('astro:page-load', () => { vencidos(); revelar(); contadores(); progreso(); });
     </script>
   </body>
 </html>

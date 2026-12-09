@@ -2,6 +2,7 @@
 // Portada editorial 2.5D con tres planos reales de profundidad (z-scene, z-mid y z-near)
 // y titular intercalado en Z, siguiendo la paleta 70/20/10 del Manual de Marca LVT.
 import { ANIMALIA } from '../../data/animalia';
+import Libro3D from './Libro3D.astro';
 const P = ANIMALIA.presentacion;
 ---
 <section id="portada-parallax" class="escena-parallax relative isolate -mt-px border-b border-linea" data-parallax-escena>
@@ -10,8 +11,8 @@ const P = ANIMALIA.presentacion;
     <img src="/assets/parallax/lvt-portada-scene.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-[65%_center]" />
   </div>
 
-  <!-- Plano 2: Mesa editorial en primer plano medio (z-mid) -->
-  <div class="capa-25d -z-20 hidden sm:block" data-capa-z="mid" aria-hidden="true">
+  <!-- Plano 2: Mesa editorial (tableta y portátil chica; en escritorio el plano medio es el libro real de «Animalia Literaria») -->
+  <div class="capa-25d -z-20 hidden sm:block xl:hidden" data-capa-z="mid" aria-hidden="true">
     <img src="/assets/parallax/lvt-portada-mid.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-right-bottom opacity-95" />
   </div>
 
@@ -19,8 +20,8 @@ const P = ANIMALIA.presentacion;
   <div class="velo-editorial -z-10" aria-hidden="true"></div>
 
   <!-- Plano intermedio: Titular monumental y llamado editorial en Z-sandwich -->
-  <div class="envoltura relative z-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
-    <div class="max-w-[39rem]">
+  <div class="envoltura relative z-10 grid items-center gap-10 pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-14 xl:grid-cols-[minmax(0,41rem)_1fr]">
+    <div class="max-w-[41rem]">
       <p class="etiqueta entra" style="--i:0">Sociedad de Escritores · Villahermosa · desde 1987</p>
       <h1 class="titular-hero mt-6 text-tinta" data-qa-texto="portada-titulo">
         <span class="linea-revela visto"><span style="--i:0">La literatura</span></span>
@@ -32,23 +33,31 @@ const P = ANIMALIA.presentacion;
       </p>
 
       <div class="entra mt-8 flex flex-wrap items-center gap-3" style="--i:3">
-        <a href={ANIMALIA.lector} class="boton-primario !min-h-[52px] !px-7 !text-[0.95rem]">Leer «Animalia Literaria»</a>
-        <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[52px] !px-6 !text-[0.95rem]">Presentación · 11 dic</a>
-        <a href="/taller-literario#inscripcion" class="boton-contorno !min-h-[52px] !px-6 !text-[0.95rem]">Taller gratuito</a>
+        <a href={ANIMALIA.lector} class="boton-primario !min-h-[52px] !px-6 !text-base">Leer «Animalia Literaria»</a>
+        <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[52px] !px-5 !text-base" data-vence={P.fechaIso}>Presentación · 11 dic</a>
+        <a href="/taller-literario#inscripcion" class="boton-contorno !min-h-[52px] !px-5 !text-base">Taller gratuito</a>
       </div>
 
-      <div class="entra mt-7 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-linea bg-superficie/92 px-4 py-3 text-sm text-grafito backdrop-blur-sm max-sm:pr-14" style="--i:4" data-qa-texto="portada-aviso">
+      <div class="entra mt-7 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-linea bg-superficie/92 px-4 py-3 text-base text-grafito backdrop-blur-sm max-sm:pr-14" style="--i:4" data-qa-texto="portada-aviso" data-vence={P.fechaIso}>
         <span class="font-display font-bold uppercase tracking-[0.08em] text-naranja-tinta">{P.diaSemana} {P.fecha} · {P.hora}</span>
         <span aria-hidden="true" class="hidden text-tenue sm:inline">·</span>
         <span>{P.sede} · {P.acceso}</span>
         <a href={`${ANIMALIA.ficha}#presentacion`} class="enlace">Ver programa →</a>
       </div>
     </div>
+
+    <!-- Plano medio en escritorio: el libro real, con su portada de imprenta, flota sobre el río -->
+    <div class="libro-portada hidden justify-self-start xl:ml-6 xl:block 2xl:ml-10" data-capa-z="libro">
+      <div class="entra" style="--i:3">
+      <Libro3D src={ANIMALIA.portada} alt="Portada de «Animalia Literaria», antología de la Sociedad de Escritores Letras y Voces de Tabasco" ancho={1200} alto={1840} href={ANIMALIA.lector} etiqueta="Leer «Animalia Literaria» en línea" fijo />
+      <p class="mt-9 text-center"><a href={ANIMALIA.lector} class="inline-block rounded-full border border-linea bg-superficie/92 px-4 py-1.5 font-serif text-lg italic text-tinta backdrop-blur-sm transition hover:border-naranja">Léelo completo, gratis y en pantalla</a></p>
+      </div>
+    </div>
   </div>
 
   <!-- Plano 3: Follaje de ceiba y maculís cercano al lente (z-near, encima en el borde derecho) -->
-  <div class="capa-25d z-20 hidden md:block" data-capa-z="near" aria-hidden="true">
-    <img src="/assets/parallax/lvt-portada-near.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-right-top" />
+  <div class="capa-25d z-0 opacity-60 md:opacity-100 xl:z-20" data-capa-z="near" aria-hidden="true">
+    <img src="/assets/parallax/lvt-portada-near.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-right-top max-md:!h-auto max-md:!w-[125%] max-md:max-w-none max-md:translate-x-[-14%] xl:translate-x-[5%] 2xl:translate-x-0" />
   </div>
 </section>
 
@@ -61,6 +70,7 @@ const P = ANIMALIA.presentacion;
     const scene = escena.querySelector<HTMLElement>('[data-capa-z="scene"]');
     const mid = escena.querySelector<HTMLElement>('[data-capa-z="mid"]');
     const near = escena.querySelector<HTMLElement>('[data-capa-z="near"]');
+    const libro = escena.querySelector<HTMLElement>('[data-capa-z="libro"]');
 
     const params = new URLSearchParams(location.search);
     const pParam = params.get('p');
@@ -77,13 +87,16 @@ const P = ANIMALIA.presentacion;
         if (scene) scene.style.transform = '';
         if (mid) mid.style.transform = '';
         if (near) near.style.transform = '';
+        if (libro) libro.style.transform = '';
         return;
       }
       const alto = Math.max(1, escena.offsetHeight);
       const p = pForzado !== undefined ? pForzado : Math.max(0, Math.min(1.2, window.scrollY / alto));
-      if (scene) scene.style.transform = `translate3d(${(px * -6).toFixed(1)}px, ${(p * 26 + py * -4).toFixed(1)}px, 0) scale(1.03)`;
+      // El fondo casi no se mueve, el libro se adelanta y el follaje, que está junto al lente, es el que más corre.
+      if (scene) scene.style.transform = `translate3d(${(px * -8).toFixed(1)}px, ${(p * 60 + py * -5).toFixed(1)}px, 0) scale(1.05)`;
       if (mid) mid.style.transform = `translate3d(${(px * 12).toFixed(1)}px, ${(p * -42 + py * 8).toFixed(1)}px, 0)`;
-      if (near) near.style.transform = `translate3d(${(px * 22 + p * 24).toFixed(1)}px, ${(p * -76 + py * 14).toFixed(1)}px, 0)`;
+      if (libro) libro.style.transform = `translate3d(${(px * 16).toFixed(1)}px, ${(p * -70 + py * 10).toFixed(1)}px, 0)`;
+      if (near) near.style.transform = `translate3d(${(px * 30 + p * 30).toFixed(1)}px, ${(p * -130 + py * 18).toFixed(1)}px, 0)`;
     };
 
     const solicitar = () => { if (!raf) raf = requestAnimationFrame(() => pintar()); };

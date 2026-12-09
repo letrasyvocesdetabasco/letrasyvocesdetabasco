@@ -94,3 +94,15 @@ export const INDICE_ANIMALIA: EntradaIndice[] = [
 
 export const TEXTOS_ANIMALIA = INDICE_ANIMALIA.filter((e) => e.n);
 export const AUTORES_ANIMALIA = [...new Set(TEXTOS_ANIMALIA.map((e) => e.autor!))];
+
+/** Retratos de los autores invitados que no están en el padrón de socios. Son los mismos del glosario de autores del libro impreso. */
+export const RETRATOS_ANIMALIA: Record<string, string> = {
+  'Marlene de la Cruz de la O': '/assets/personas/marlene-de-la-cruz-de-la-o.webp',
+  'Arlette Alana Pérez Ruiz': '/assets/personas/arlette-alana-perez-ruiz.webp',
+  'Francis Vestali Romero Alcántara': '/assets/personas/francis-vestali-romero-alcantara.webp',
+  'María de los Ángeles Muñoz Sánchez': '/assets/personas/maria-de-los-angeles-munoz-sanchez.webp',
+  'Nadya Vanessa Ortiz Moya': '/assets/personas/nadya-vanessa-ortiz-moya.webp',
+  'Israel Mendoza Vázquez': '/assets/personas/israel-mendoza-vazquez.webp',
+  'Flor de Liz Marín Hernández': '/assets/personas/flor-de-liz-marin-hernandez.webp',
+  'Ana Luisa Mosqueda Caraveo': '/assets/personas/ana-luisa-mosqueda-caraveo.webp',
+};

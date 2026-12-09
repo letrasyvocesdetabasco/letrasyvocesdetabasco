@@ -8,6 +8,6 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'ignore',
   output: 'static',
-  integrations: [tailwind({ applyBaseStyles: false }), sitemap({ filter: (p) => !p.includes('/taller/') && !p.includes('/leer') })],
+  integrations: [tailwind({ applyBaseStyles: false }), sitemap({ filter: (p) => !p.includes('/taller/') && !p.includes('/leer') && !p.includes('/rifa') })],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
 });

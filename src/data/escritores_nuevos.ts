@@ -3399,10 +3399,10 @@ export const ESCRITORES_NUEVOS: EscritorNuevo[] = [
    }
   ],
   "retrato": {
-   "url": "",
-   "licencia": "",
-   "autorFoto": "",
-   "paginaCommons": ""
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Alejandra_Pizarnik_por_D%27Amico.jpeg",
+   "licencia": "Dominio público",
+   "autorFoto": "Alicia D'Amico (1964)",
+   "paginaCommons": "https://commons.wikimedia.org/wiki/File:Alejandra_Pizarnik_por_D%27Amico.jpeg"
   },
   "fuentes": [
    "https://es.wikipedia.org/wiki/Alejandra_Pizarnik",
