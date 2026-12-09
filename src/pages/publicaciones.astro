@@ -25,16 +25,20 @@ const fondoPortada = (c?: string) => { const m = (c || '').match(/from-([a-z]+(?
   </section>
 
   <section class="envoltura pb-12">
-    <a href={ANIMALIA.ficha} class="group relative isolate grid overflow-hidden rounded-[1.75rem] bg-[#0b3b47] text-white sm:grid-cols-[11rem_1fr] lg:grid-cols-[13rem_1fr_auto] lg:items-center">
-      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_50%,rgb(196_154_60/0.35),transparent_60%)]"></div>
-      <div class="flex justify-center p-6 pb-0 sm:pb-6"><img src={ANIMALIA.portadaChica} alt="Portada de Animalia Literaria" loading="lazy" class="w-32 rounded-[2px_6px_6px_2px] shadow-[0_24px_50px_-18px_rgb(0_0_0/0.75)] transition duration-700 ease-suave group-hover:-translate-y-1.5 group-hover:rotate-[-2deg] sm:w-36" /></div>
-      <div class="p-6 sm:pl-0">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f0d28a]">Novedad · impreso en agosto de 2026</p>
-        <p class="mt-2 font-display text-3xl font-extrabold leading-tight">Animalia <span class="font-serif font-medium italic text-[#f0d28a]">Literaria</span></p>
-        <p class="mt-2 max-w-xl text-white/75">{TEXTOS_ANIMALIA.length} textos de narrativa y lírica de {AUTORES_ANIMALIA.length} autores. {ANIMALIA.lecturaAbierta ? 'El libro completo ya puede leerse aquí, gratis y en línea.' : 'Ya está impreso. Muy pronto anunciaremos su presentación y abriremos la lectura en línea.'}</p>
+    <article class="relative isolate grid overflow-hidden rounded-[1.5rem] border border-linea bg-superficie p-6 shadow-suave sm:grid-cols-[11rem_1fr] sm:p-8 lg:grid-cols-[12.5rem_1fr_auto] lg:items-center lg:gap-8">
+      <div class="flex justify-center pb-5 sm:pb-0">
+        <img src={ANIMALIA.portadaChica} alt="Portada de Animalia Literaria" loading="lazy" class="w-32 rounded-[2px_6px_6px_2px] shadow-suave sm:w-40" />
       </div>
-      <div class="px-6 pb-6 lg:pb-0 lg:pr-10"><span class="boton-primario">{ANIMALIA.lecturaAbierta ? 'Leer en línea →' : 'Conocer el libro →'}</span></div>
-    </a>
+      <div>
+        <p class="etiqueta">Presentación · viernes 11 de diciembre · 5:00 p. m.</p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold leading-tight text-tinta">Animalia <span class="font-serif font-medium italic text-naranja-tinta">Literaria</span></h2>
+        <p class="mt-2 max-w-xl text-grafito">{TEXTOS_ANIMALIA.length} textos de narrativa y lírica de {AUTORES_ANIMALIA.length} autores. Presentación el viernes 11 de diciembre a las 5:00 p. m. en la {ANIMALIA.presentacion.sede} ({ANIMALIA.presentacion.acceso.toLowerCase()}). Lectura gratuita en pantalla, sin descarga.</p>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-3 lg:mt-0 lg:flex-col">
+        {ANIMALIA.lecturaAbierta && <a href={ANIMALIA.lector} class="boton-primario">Leer en línea →</a>}
+        <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-contorno">Ver programa y ficha</a>
+      </div>
+    </article>
     <LeerEnLinea />
   </section>
 

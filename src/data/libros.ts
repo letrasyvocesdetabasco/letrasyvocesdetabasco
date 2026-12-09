@@ -49,7 +49,7 @@ export const CATALOGO_EDITORIAL: Libro[] = [
     portadaColor: 'from-amber-950 to-stone-900',
     fichaUrl: '/publicaciones/animalia-literaria',
     lecturaEnLinea: ANIMALIA.lecturaAbierta ? ANIMALIA.lector : undefined,
-    nota: 'Impreso en agosto de 2026. La presentación y la lectura en línea se anunciarán muy pronto.',
+    nota: 'Presentación: viernes 11 de diciembre de 2026, 5:00 p. m., en la Librería Universitaria UJAT (entrada libre). Ya puede leerse completo gratis en línea, solo en pantalla.',
     sinopsis: 'Una travesía íntima hacia el pulso secreto de la naturaleza. A través del mito, la lírica y la memoria viva, diecinueve textos de dieciséis autores trazan un puente entre el ser humano y el reino animal: del rugido ancestral del jaguar y el misterio del coyote en el semidesierto, al canto del manatí en los ríos tabasqueños y la noble lealtad del perro guardián.',
     autoresDetallados: [
       'Juan David Pérez Cabrera',

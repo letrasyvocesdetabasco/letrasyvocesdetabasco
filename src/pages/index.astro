@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PortadaParallax from '../components/sitio/PortadaParallax.astro';
 import SesionTaller from '../components/sitio/SesionTaller.astro';
 import Efemeride from '../components/sitio/Efemeride.astro';
 import TarjetaEscritor from '../components/sitio/TarjetaEscritor.astro';
@@ -16,6 +17,7 @@ import { ANIMALIA, TEXTOS_ANIMALIA, AUTORES_ANIMALIA } from '../data/animalia';
 import LeerEnLinea from '../components/sitio/LeerEnLinea.astro';
 import { MESA_DIRECTIVA, cargo } from '../lib/personas';
 
+const P = ANIMALIA.presentacion;
 const tabasco = ESCRITORES.filter((x) => x.bloque === 'tabasquenos').slice(0, 10);
 const libros = CATALOGO_EDITORIAL.filter((l) => l.portadaImg).slice(0, 5);
 const rifa = resumen();
@@ -36,9 +38,9 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }
 const MESC = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const dm = (iso: string) => ({ iso, dia: String(Number(iso.slice(8, 10))), mes: MESC[Number(iso.slice(5, 7)) - 1] });
 const agenda = [
+  { iso: P.fechaIso, dia: '11', mes: 'dic', tipo: 'Presentación de libro · entrada libre', titulo: 'Presentación de «Animalia Literaria»', detalle: `${P.diaSemana} ${P.hora} · ${P.sede} (Av. 27 de Febrero 626, Centro)`, href: `${ANIMALIA.ficha}#presentacion`, accion: 'Ver programa' },
   ...SES.filter((s) => s.fecha >= hoy).slice(0, 2).map((s) => ({ ...dm(s.fecha), tipo: 'Taller literario · gratis', titulo: `Sesión ${s.sesion}: ${s.titulo}`, detalle: 'Sábado 11:00 a 13:00 · Librería Universitaria UJAT', href: '/taller-literario#calendario', accion: 'Ver sesión' })),
   ...(RIFA_ACTIVA ? [{ iso: '2026-10-16', dia: '16', mes: 'oct', tipo: 'Gran Rifa Cultural', titulo: 'Sorteo con la Lotería Nacional', detalle: 'Viernes 20:00 h · Sorteo Especial 317 · resultados en redes', href: '/rifa', accion: 'Participar' }] : []),
-  { iso: '2026-11-12', dia: '12', mes: 'nov', tipo: 'Efeméride', titulo: 'Día Nacional del Libro', detalle: 'Natalicio de Sor Juana · lectura especial en el taller del sábado 14', href: '/escritores/sor-juana', accion: 'Leer a Sor Juana' },
 ].filter((e) => e.iso >= hoy).sort((a, b) => a.iso.localeCompare(b.iso)).slice(0, 4);
 const areas = [
   { href: '/taller-literario', titulo: 'Taller literario', texto: 'Cada sábado en la Librería Universitaria UJAT. Narrativa, poesía, ensayo y crónica en 24 sesiones. Sin costo y sin requisitos.', dato: `${TOTAL_SESIONES} sesiones`, img: '/assets/galeria/web/evento_cacao_04.webp' },
@@ -48,48 +50,57 @@ const areas = [
 ];
 ---
 <BaseLayout title="Letras y Voces de Tabasco · Sociedad de Escritores desde 1987">
-  <!-- PORTADA -->
-  <section class="relative isolate -mt-px overflow-hidden bg-noche text-white">
-    <img src="/assets/galeria/web/presentacion_tardes_opalos_grupal.webp" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-50 grayscale" fetchpriority="high" />
-    <div class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(14_13_12/0.97)_10%,rgb(14_13_12/0.8)_50%,rgb(14_13_12/0.4))]"></div>
-    <div id="halo" class="absolute -z-10 h-[46rem] w-[46rem] rounded-full bg-naranja/25 blur-[140px] transition-transform duration-700 ease-out" style="left:-12rem;bottom:-18rem"></div>
-    <div class="grano absolute inset-0 -z-10"></div>
-    <div class="envoltura grid gap-12 pb-14 pt-12 sm:pt-20 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:pb-20 lg:pt-24">
-      <div>
-        <p class="etiqueta etiqueta-clara entra" style="--i:0">Sociedad de Escritores · Villahermosa · desde 1987</p>
-        <h1 class="titular-hero mt-7 max-w-[13ch]">
-          <span class="linea-revela visto"><span style="--i:0">La literatura</span></span>
-          <span class="linea-revela visto"><span style="--i:1">de Tabasco</span></span>
-          <span class="linea-revela visto"><span style="--i:2"><em>tiene casa.</em></span></span>
-        </h1>
-        <p class="entra mt-7 max-w-[32rem] font-serif text-[1.35rem] italic leading-snug text-white/80 sm:text-2xl" style="--i:3">Formamos escritores, editamos antologías y cuidamos la memoria de quienes hicieron de esta tierra de agua una tierra de palabras.</p>
-        <div class="entra mt-9 flex flex-wrap gap-3" style="--i:4">
-          <a href="/taller-literario#inscripcion" class="boton-primario !min-h-[52px] !px-7 !text-base">Únete al taller gratuito</a>
-          <a href="/sala-de-lectura" class="boton-claro !min-h-[52px] !px-7 !text-base">Empieza a leer</a>
+  <!-- PORTADA EDITORIAL 2.5D PARALLAX -->
+  <PortadaParallax />
+  <div class="marquesina border-b border-linea bg-superficie py-3.5 font-serif text-lg italic text-grafito" aria-hidden="true">
+    {[0, 1].map(() => <div>{ESCRITORES.map((e) => <span>{e.nombreCorto} <span class="mx-3 not-italic text-naranja">·</span></span>)}</div>)}
+  </div>
+
+  <!-- PRESENTACIÓN Y LECTURA EN LÍNEA DE «ANIMALIA LITERARIA» (UNA SOLA PIEZA) -->
+  <section class="envoltura pt-12 sm:pt-16">
+    <div class="papel-fino p-6 sm:p-10 lg:p-12">
+      <div class="grid gap-10 lg:grid-cols-[15rem_1fr] lg:items-center lg:gap-12">
+        <a href={ANIMALIA.lector} class="group mx-auto block w-44 shrink-0 sm:w-52 lg:w-full" aria-label="Leer «Animalia Literaria» en línea">
+          <img src={ANIMALIA.portada} alt="Portada oficial de Animalia Literaria" loading="eager" width="1200" height="1840" class="w-full rounded-[2px_8px_8px_2px] border border-linea shadow-[0_24px_50px_-22px_rgb(34_34_34/0.45)] transition duration-500 ease-suave group-hover:-translate-y-1" />
+        </a>
+        <div>
+          <p class="etiqueta">Presentación editorial y lectura en línea</p>
+          <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.02] text-tinta sm:text-5xl">Animalia <span class="font-serif font-medium italic text-naranja-tinta dark:text-naranja">Literaria</span></h2>
+          <p class="mt-3 font-serif text-xl italic text-grafito">«{P.lema}»</p>
+          <p class="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-grafito">
+            {TEXTOS_ANIMALIA.length} textos de {AUTORES_ANIMALIA.length} autores sobre el jaguar, el manatí, el coyote y las criaturas que nos acompañan. Ya puedes leer la antología completa en pantalla de forma gratuita (solo lectura, sin descarga).
+          </p>
+
+          <dl class="mt-6 grid gap-3 border-y border-linea py-5 sm:grid-cols-3 sm:gap-6">
+            <div>
+              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Fecha y hora</dt>
+              <dd class="mt-1 font-display text-base font-bold text-naranja-tinta dark:text-naranja">{P.diaSemana} 11 de dic · {P.hora}</dd>
+            </div>
+            <div>
+              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Sede · {P.acceso}</dt>
+              <dd class="mt-1 font-display text-base font-bold text-tinta">{P.sede}</dd>
+              <dd class="text-xs text-grafito">Av. 27 de Febrero 626, Centro</dd>
+            </div>
+            <div>
+              <dt class="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-tenue">Lectura digital</dt>
+              <dd class="mt-1 font-display text-base font-bold text-tinta">133 páginas en línea</dd>
+              <dd class="text-xs text-grafito">Solo lectura · sin descarga</dd>
+            </div>
+          </dl>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href={ANIMALIA.lector} class="boton-primario !min-h-[50px] !px-7">Leer el libro en línea</a>
+            <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[50px] !px-6">Programa del 11 de dic</a>
+            <a href={ANIMALIA.ficha} class="boton-contorno !min-h-[50px] !px-6">Índice y autores</a>
+            <a href={P.mapa} target="_blank" rel="noopener" class="enlace ml-1 text-sm">Cómo llegar ↗</a>
+          </div>
         </div>
       </div>
-      <div class="borde-luz entra rounded-pieza" style="--i:3"><SesionTaller oscuro /></div>
     </div>
-    <div class="marquesina border-t border-white/10 py-4 font-serif text-xl italic text-white/55" aria-hidden="true">
-      {[0, 1].map(() => <div>{ESCRITORES.map((e) => <span>{e.nombreCorto} <span class="mx-3 not-italic text-naranja">·</span></span>)}</div>)}
-    </div>
+    <LeerEnLinea />
   </section>
 
-  <!-- ESTRENO: ACCIDENTE DESAFORTUNADO -->
-  <section class="envoltura pt-10">
-    <a href="/accidente-desafortunado" class="grid items-center gap-6 overflow-hidden rounded-pieza bg-noche text-white ring-1 ring-linea sm:grid-cols-[1.2fr_1fr]">
-      <img src="/assets/videos/IIZoSVpLN7M_640.webp" alt="Accidente Desafortunado, cortometraje animado" width="640" height="360" loading="lazy" class="h-full w-full object-cover" />
-      <div class="p-6 sm:p-8">
-        <p class="etiqueta etiqueta-clara">Estreno · 4 de noviembre, 20:00 h</p>
-        <h2 class="mt-3 font-display text-3xl font-extrabold">Accidente Desafortunado</h2>
-        <p class="mt-3 font-serif italic text-white/80">«Nací a los 14 años de edad, y fui un accidente.»</p>
-        <p class="mt-3 text-sm text-white/70">Cortometraje animado de Juan David Pérez Cabrera, basado en su cuento de la antología «Animalia Literaria».</p>
-        <span class="boton-primario mt-5 inline-flex">Ver el cortometraje</span>
-      </div>
-    </a>
-  </section>
-
-  <section class="envoltura">
+  <section class="envoltura pt-6">
     <dl class="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-linea py-10 sm:grid-cols-4">
       {[[anios, 'años de trayectoria'], [TOTAL_SESIONES, 'sesiones gratuitas por ciclo'], [ESCRITORES.length, 'escritores en el canon'], [LECTURAS.length + PISTAS.length, 'textos y grabaciones para leer y oír']].map(([n, t]) => (
         <div><dt class="sr-only">{t}</dt><dd class="cifra-grande contador" data-hasta={n}>{n}</dd><dd class="mt-2 text-sm text-grafito">{t}</dd></div>
@@ -97,34 +108,37 @@ const areas = [
     </dl>
   </section>
 
-  <!-- TEXTO DEL DÍA + EFEMÉRIDE -->
+  <!-- TEXTO DEL DÍA + PRÓXIMA SESIÓN DEL TALLER + EFEMÉRIDE + AUDIOTECA -->
   {dia && (
-    <section class="envoltura grid gap-5 py-16 lg:grid-cols-[1.6fr_1fr] sm:py-20">
-      <a href={`/sala-de-lectura/${dia.id}`} class="group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-linea bg-superficie p-8 transition duration-500 ease-suave hover:-translate-y-1 hover:shadow-alta sm:p-10">
-        <div>
-          <p class="etiqueta">Texto del día · Sala de lectura</p>
-          <h2 class="mt-5 font-serif text-3xl font-medium italic leading-tight sm:text-[2.4rem]">{dia.titulo}</h2>
-          <p class="mt-5 line-clamp-5 whitespace-pre-line font-serif text-xl leading-relaxed text-grafito">{dia.texto}</p>
-        </div>
-        <div class="mt-8 flex items-center gap-4 border-t border-linea pt-5">
-          {autorDia && <img src={autorDia.foto} alt="" class="h-12 w-12 rounded-full object-cover object-top grayscale" loading="lazy" />}
-          <div class="min-w-0 flex-1"><p class="font-display font-bold">{dia.autor}</p><p class="truncate text-sm text-tenue">{dia.obra} · {dia.minutosLectura} min</p></div>
-          <span class="font-display text-sm font-bold text-naranja-tinta">Leer completo <span class="inline-block transition group-hover:translate-x-1">→</span></span>
-        </div>
-      </a>
-      <div class="grid content-start gap-5">
+    <section class="envoltura grid gap-6 py-16 lg:grid-cols-[1.5fr_1fr] sm:py-20">
+      <div class="grid content-start gap-6">
+        <a href={`/sala-de-lectura/${dia.id}`} class="group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-linea bg-superficie p-8 transition duration-500 ease-suave hover:-translate-y-0.5 hover:border-naranja/50 hover:shadow-suave sm:p-10">
+          <div>
+            <p class="etiqueta">Texto del día · Sala de lectura</p>
+            <h2 class="mt-5 font-serif text-3xl font-medium italic leading-tight sm:text-[2.4rem]">{dia.titulo}</h2>
+            <p class="mt-5 line-clamp-5 whitespace-pre-line font-serif text-xl leading-relaxed text-grafito">{dia.texto}</p>
+          </div>
+          <div class="mt-8 flex items-center gap-4 border-t border-linea pt-5">
+            {autorDia && <img src={autorDia.foto} alt="" class="h-12 w-12 rounded-full object-cover object-top grayscale" loading="lazy" />}
+            <div class="min-w-0 flex-1"><p class="font-display font-bold">{dia.autor}</p><p class="truncate text-sm text-tenue">{dia.obra} · {dia.minutosLectura} min</p></div>
+            <span class="font-display text-sm font-bold text-naranja-tinta">Leer completo <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </div>
+        </a>
+        <SesionTaller />
+      </div>
+      <div class="grid content-start gap-6">
         <Efemeride />
-        <div class="rounded-[1.5rem] bg-noche p-7 text-white">
-          <div class="flex items-center justify-between"><p class="etiqueta etiqueta-clara">Audioteca</p><span class="ondas text-naranja" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-          <ul class="mt-4 divide-y divide-white/10">
+        <div class="pieza p-7">
+          <div class="flex items-center justify-between"><p class="etiqueta">Audioteca</p><span class="ondas text-naranja" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <ul class="mt-4 divide-y divide-linea">
             {destacadas.map((p, k) => (
               <li class="flex items-center gap-3 py-3">
-                <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-naranja" data-escuchar={JSON.stringify(listaDestacadas)} data-indice={k} aria-label={`Escuchar ${p.titulo}`}><svg class="h-3.5 w-3.5 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-                <div class="min-w-0"><p class="truncate font-serif italic leading-tight">{p.titulo}</p><p class="truncate text-xs text-white/55">{p.autor}</p></div>
+                <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-linea bg-hundido text-tinta transition hover:border-naranja hover:bg-naranja hover:text-white" data-escuchar={JSON.stringify(listaDestacadas)} data-indice={k} aria-label={`Escuchar ${p.titulo}`}><svg class="h-3.5 w-3.5 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+                <div class="min-w-0"><p class="truncate font-serif italic leading-tight text-tinta">{p.titulo}</p><p class="truncate text-xs text-tenue">{p.autor}</p></div>
               </li>
             ))}
           </ul>
-          <a href="/audioteca" class="enlace-vivo mt-4 inline-block text-sm font-semibold text-naranja">Todas las grabaciones →</a>
+          <a href="/audioteca" class="enlace-vivo mt-4 inline-block text-sm font-semibold text-naranja-tinta">Todas las grabaciones →</a>
         </div>
       </div>
     </section>
@@ -148,29 +162,6 @@ const areas = [
       </div>
     </section>
   )}
-
-  <!-- NOVEDAD EDITORIAL -->
-  <section class="envoltura pb-16 sm:pb-20">
-    <div class="relative isolate overflow-hidden rounded-[2rem] bg-[#0b3b47] text-white">
-      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_30%,rgb(196_154_60/0.35),transparent_55%)]"></div>
-      <div class="grano absolute inset-0 -z-10"></div>
-      <div class="grid gap-10 p-8 sm:p-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
-        <a href={ANIMALIA.ficha} class="group mx-auto block w-40 shrink-0 sm:w-48" aria-label="Ver la ficha de Animalia Literaria">
-          <img src={ANIMALIA.portadaChica} alt="Portada de Animalia Literaria" loading="lazy" width="800" height="1227" class="w-full rounded-[3px_8px_8px_3px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)] transition duration-700 ease-suave group-hover:-translate-y-2 group-hover:rotate-[-2deg]" />
-        </a>
-        <div>
-          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#f0d28a]"><span class="h-2 w-2 rounded-full bg-[#f0d28a]"></span>Novedad editorial · ya está impreso</p>
-          <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.02] sm:text-5xl">Animalia <span class="font-serif font-medium italic text-[#f0d28a]">Literaria</span></h2>
-          <p class="mt-4 max-w-2xl text-lg text-white/80">{TEXTOS_ANIMALIA.length} textos de {AUTORES_ANIMALIA.length} autores sobre el jaguar, el manatí, el coyote y los animales que nos acompañan. {ANIMALIA.lecturaAbierta ? 'Ya puedes leerlo completo aquí, gratis y en línea.' : 'Ya está impreso: muy pronto anunciaremos su presentación y abriremos aquí la lectura en línea.'}</p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            {ANIMALIA.lecturaAbierta ? <a href={ANIMALIA.lector} class="boton-primario !min-h-[50px] !px-7">Leer el libro en línea</a> : <a href="/boletin" class="boton-primario !min-h-[50px] !px-7">Avísenme de la presentación</a>}
-            <a href={ANIMALIA.ficha} class="boton-claro !min-h-[50px] !px-7">Índice y autores</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <LeerEnLinea />
-  </section>
 
   <!-- QUÉ HACEMOS -->
   <section class="envoltura py-16 sm:py-24">
@@ -233,7 +224,7 @@ const areas = [
       <div class="cinta [grid-auto-columns:minmax(9.5rem,1fr)] lg:grid-cols-5 lg:[grid-auto-flow:row]">
         {libros.map((l, i) => (
           <a href={l.fichaUrl ?? `/publicaciones#${l.id}`} class="group aparece block" style={`--i:${i}`}>
-            <div class="aspect-[2/3] overflow-hidden rounded-md bg-linea shadow-suave transition duration-500 ease-suave group-hover:-translate-y-2 group-hover:rotate-[-1deg] group-hover:shadow-alta">
+            <div class="aspect-[2/3] overflow-hidden rounded-md border border-linea bg-linea shadow-suave transition duration-500 ease-suave group-hover:-translate-y-1.5 group-hover:shadow-alta">
               <img src={portadaWeb(l.portadaImg)} alt={`Portada de ${l.titulo}`} loading="lazy" class="h-full w-full object-cover" />
             </div>
             <p class="mt-3 font-display text-sm font-bold leading-tight">{l.titulo}</p>
@@ -244,14 +235,24 @@ const areas = [
     </div>
   </section>
 
-  <!-- EN VIDEO -->
+  <!-- EN VIDEO Y CORTOMETRAJE -->
   <section class="bg-hundido py-20 sm:py-28">
     <div class="envoltura">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div><p class="etiqueta">En video · Literatura animada al óleo</p><h2 class="titular-l mt-4 max-w-[20ch]">Clásicos que cobran vida, pintados a mano</h2></div>
         <div class="flex flex-wrap gap-3"><a href="/videos" class="boton-oscuro">Ver la videoteca</a><a href={CANAL_YOUTUBE.suscribirse} target="_blank" rel="noopener" class="boton-contorno">Suscribirme al canal</a></div>
       </div>
-      <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      <a href="/accidente-desafortunado" class="papel-fino group mt-10 grid items-center gap-6 overflow-hidden transition duration-500 hover:border-naranja/60 sm:grid-cols-[1.15fr_1fr]">
+        <img src="/assets/videos/IIZoSVpLN7M_640.webp" alt="Accidente Desafortunado, cortometraje animado" width="640" height="360" loading="lazy" class="h-full w-full object-cover" />
+        <div class="p-6 sm:p-8">
+          <p class="etiqueta">Cortometraje animado · ya disponible</p>
+          <h3 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">Accidente Desafortunado</h3>
+          <p class="mt-3 font-serif italic text-grafito">«Nací a los 14 años de edad, y fui un accidente.»</p>
+          <p class="mt-2 text-sm text-grafito">Obra animada de Juan David Pérez Cabrera, basada en su cuento de la antología «Animalia Literaria».</p>
+          <span class="boton-primario mt-5 inline-flex">Ver el cortometraje</span>
+        </div>
+      </a>
+      <div class="mt-10 grid gap-8 lg:grid-cols-2">
         {VIDEOS_LVT.map((v, i) => (
           <article class="aparece" style={`--i:${i}`}>
             <VideoYouTube id={v.id} titulo={`${v.titulo} · ${v.autorObra}`} miniatura={v.miniaturaChica} duracionSegundos={v.duracionSegundos} />
@@ -294,10 +295,10 @@ const areas = [
     <ul class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
       {MESA_DIRECTIVA.map((m, i) => (
         <li class="aparece group" style={`--i:${i}`}>
-          <a href={`/autores#${m.id}`} class="block">
-            <span class="relative block aspect-[4/5] overflow-hidden rounded-pieza bg-linea">{m.foto && <img src={m.foto} alt={`Retrato de ${m.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-top group-hover:scale-[1.04] group-hover:grayscale-0" />}</span>
-            <span class="mt-3 block font-display font-bold leading-tight group-hover:text-naranja-tinta">{m.nombre}</span>
-            <span class="mt-0.5 block text-sm text-tenue">{cargo(m).replace(/ LVT.*$/, '')}</span>
+          <a href={`/autores#${m.id}`} class="block rounded-pieza border border-linea bg-superficie p-2.5 transition duration-500 ease-suave hover:-translate-y-1 hover:border-naranja/50 hover:shadow-suave">
+            <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-hundido">{m.foto && <img src={m.foto} alt={`Retrato de ${m.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-top group-hover:scale-[1.03] group-hover:grayscale-0" />}</span>
+            <span class="mt-3 block px-1 font-display font-bold leading-tight group-hover:text-naranja-tinta">{m.nombre}</span>
+            <span class="mt-0.5 block px-1 pb-1 text-sm text-tenue">{cargo(m).replace(/ LVT.*$/, '')}</span>
           </a>
         </li>
       ))}
@@ -359,8 +360,6 @@ const areas = [
 
   <script>
     function init() {
-      const halo = document.getElementById('halo');
-      if (halo && matchMedia('(hover:hover)').matches) document.addEventListener('pointermove', (e) => { halo.style.transform = `translate(${e.clientX * 0.18}px,${e.clientY * 0.12}px)`; }, { passive: true });
       document.querySelectorAll<HTMLButtonElement>('[data-escuchar]:not([data-listo])').forEach((b) => { b.dataset.listo = '1'; b.addEventListener('click', () => document.dispatchEvent(new CustomEvent('lvt:reproducir', { detail: { lista: JSON.parse(b.dataset.escuchar!), indice: Number(b.dataset.indice || 0), alternar: false } }))); });
     }
     document.addEventListener('astro:page-load', init);
