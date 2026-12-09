@@ -161,29 +161,9 @@
       "sin_taller": "Vacaciones de invierno"
     },
     {
-      "fecha": "2026-12-12",
-      "sesion": 14,
-      "modulo": "III",
-      "modulo_nombre": "Ensayo y filosofía de la prosa",
-      "titulo": "La Voz Ensayística y la Erudición Lúdica",
-      "eje": "Cómo incorporar lecturas, citas y datos científicos o históricos sin caer en la aridez del tratado académico ni en la pedantería. El arte de la digresión con brújula y la complicidad con el lector.",
-      "lecturas": "Hugo Hiriart, El arte de la dedicatoria; Gabriel Zaid, selecciones de Los demasiados libros y Este era un gato.",
-      "ejercicio": "Redacción de dos cuartillas argumentativas donde se entrelace una referencia cultural o libresca con una anécdota personal cómica o desconcertante."
-    },
-    {
       "fecha": "2026-12-19",
       "sesion": null,
       "sin_taller": "Vacaciones de invierno"
-    },
-    {
-      "fecha": "2026-12-19",
-      "sesion": 15,
-      "modulo": "III",
-      "modulo_nombre": "Ensayo y filosofía de la prosa",
-      "titulo": "La Mirada Crítica y la Desmitificación del Dogma",
-      "eje": "El ensayo como ariete contra el sentido común y los lugares comunes de época. El uso de la ironía, el humor sutil, el escepticismo pedagógico y la provocación dialéctica.",
-      "lecturas": "G. K. Chesterton, Correr tras el propio sombrero; Wisława Szymborska, Lecturas no obligatorias.",
-      "ejercicio": "Escritura de un alegato apasionado pero argumentado que defienda una postura impopular o refute una verdad aceptada por todos (ejemplo: “el sobrevalorado valor del éxito”)."
     },
     {
       "fecha": "2026-12-26",
@@ -197,6 +177,26 @@
     },
     {
       "fecha": "2027-01-09",
+      "sesion": 14,
+      "modulo": "III",
+      "modulo_nombre": "Ensayo y filosofía de la prosa",
+      "titulo": "La Voz Ensayística y la Erudición Lúdica",
+      "eje": "Cómo incorporar lecturas, citas y datos científicos o históricos sin caer en la aridez del tratado académico ni en la pedantería. El arte de la digresión con brújula y la complicidad con el lector.",
+      "lecturas": "Hugo Hiriart, El arte de la dedicatoria; Gabriel Zaid, selecciones de Los demasiados libros y Este era un gato.",
+      "ejercicio": "Redacción de dos cuartillas argumentativas donde se entrelace una referencia cultural o libresca con una anécdota personal cómica o desconcertante."
+    },
+    {
+      "fecha": "2027-01-16",
+      "sesion": 15,
+      "modulo": "III",
+      "modulo_nombre": "Ensayo y filosofía de la prosa",
+      "titulo": "La Mirada Crítica y la Desmitificación del Dogma",
+      "eje": "El ensayo como ariete contra el sentido común y los lugares comunes de época. El uso de la ironía, el humor sutil, el escepticismo pedagógico y la provocación dialéctica.",
+      "lecturas": "G. K. Chesterton, Correr tras el propio sombrero; Wisława Szymborska, Lecturas no obligatorias.",
+      "ejercicio": "Escritura de un alegato apasionado pero argumentado que defienda una postura impopular o refute una verdad aceptada por todos (ejemplo: “el sobrevalorado valor del éxito”)."
+    },
+    {
+      "fecha": "2027-01-23",
       "sesion": 16,
       "modulo": "III",
       "modulo_nombre": "Ensayo y filosofía de la prosa",
@@ -206,7 +206,7 @@
       "ejercicio": "Escribir una pieza de 400 palabras explorando la biografía secreta y las implicaciones existenciales de un objeto de bolsillo (unas llaves, una moneda falsa, un paraguas roto)."
     },
     {
-      "fecha": "2027-01-16",
+      "fecha": "2027-01-30",
       "sesion": 17,
       "modulo": "III",
       "modulo_nombre": "Ensayo y filosofía de la prosa",
@@ -216,7 +216,7 @@
       "ejercicio": "Escribir un texto que parta de un error o ridículo del propio autor para reflexionar sobre un dilema moral de nuestra época."
     },
     {
-      "fecha": "2027-01-23",
+      "fecha": "2027-02-06",
       "sesion": 18,
       "modulo": "III",
       "modulo_nombre": "Ensayo y filosofía de la prosa",
@@ -226,7 +226,7 @@
       "ejercicio": "Reescritura completa y estructuración en limpio del ensayo desarrollado a lo largo del módulo (extensión: 3 a 5 cuartillas)."
     },
     {
-      "fecha": "2027-01-30",
+      "fecha": "2027-02-13",
       "sesion": 19,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
@@ -236,7 +236,7 @@
       "ejercicio": "Puesta en común de notas de campo tomadas durante la semana en un espacio público de Villahermosa (Mercado Pino Suárez, Parque Tomás Garrido, transporte público o malecón). Selección del ángulo narrativo."
     },
     {
-      "fecha": "2027-02-06",
+      "fecha": "2027-02-20",
       "sesion": 20,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
@@ -246,7 +246,7 @@
       "ejercicio": "Transcripción y reelaboración narrativa de un fragmento de testimonio oral real, transformándolo en una escena dinámica con diálogos vivos y caracterización gestual."
     },
     {
-      "fecha": "2027-02-13",
+      "fecha": "2027-02-27",
       "sesion": 21,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
@@ -256,7 +256,7 @@
       "ejercicio": "Redacción y ensamblaje del borrador completo de la crónica testimonial (4 a 6 cuartillas)."
     },
     {
-      "fecha": "2027-02-20",
+      "fecha": "2027-03-06",
       "sesion": 22,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
@@ -266,7 +266,7 @@
       "ejercicio": "Intercambio cruzado de originales para ejecutar una corrección de estilo minuciosa a mano con tinta roja sobre el texto de un compañero."
     },
     {
-      "fecha": "2027-02-27",
+      "fecha": "2027-03-13",
       "sesion": 23,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
@@ -276,7 +276,7 @@
       "ejercicio": "Selección colectiva de textos, ordenamiento del índice temático y redacción del prefacio coral de la Antología del Taller Literario “Letras y Voces”."
     },
     {
-      "fecha": "2027-03-06",
+      "fecha": "2027-03-20",
       "sesion": 24,
       "modulo": "IV",
       "modulo_nombre": "Crónica literaria y edición",
