@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SesionTaller from '../components/sitio/SesionTaller.astro';
 import { DATOS_GENERALES_TALLER as T } from '../data/taller';
-import { TALLER, SESIONES, modulos, fechaLarga, lecturas, sesionVigente, esVacacion, motivoReceso } from '../lib/taller';
+import { TALLER, SESIONES, modulos, fechaLarga, lecturas, sesionVigente, esVacacion, motivoReceso, fechasReceso } from '../lib/taller';
 import { CONTACTO, wa } from '../lib/sitio';
 import material from '../data/material_taller.json';
 import { personaPorNombre } from '../lib/personas';
@@ -18,7 +18,7 @@ const preguntas = [
   ['¿Necesito haber publicado o tener experiencia?', 'No. Hay quienes escriben desde hace años y quienes empiezan. La mesa es intergeneracional.'],
   ['¿Qué debo llevar?', 'Libreta o computadora, y si quieres, un texto tuyo para leer en voz alta en la clínica.'],
   ['¿Hay constancia?', 'Quienes asisten de manera regular reciben constancia de Letras y Voces de Tabasco y la Librería Universitaria UJAT, y pueden participar en la antología del taller.'],
-  ['¿Qué pasa en vacaciones?', `Seguimos el calendario escolar de la UJAT: no hay sesión el ${vacaciones.map((r) => fechaLarga(r.fecha, false)).join(' ni el ')}.`],
+  ['¿Qué pasa en vacaciones?', `Por vacaciones de invierno no hay sesión ${fechasReceso(vacaciones)}.`],
 ];
 ---
 <BaseLayout title="Taller literario gratuito · Letras y Voces de Tabasco" description="Taller literario gratuito todos los sábados de 11:00 a 13:00 h en la Librería Universitaria UJAT, Villahermosa. Narrativa, poesía, ensayo y crónica en 24 sesiones.">
@@ -93,7 +93,7 @@ const preguntas = [
                 const receso = recesos.filter((r) => r.fecha < s.fecha && r.fecha > previa);
                 return (
                   <>
-                    {receso.length > 0 && <li class="rounded-pieza border border-dashed border-linea px-5 py-4 text-sm text-tenue">{esVacacion(receso[0]) ? 'Vacaciones de invierno UJAT: sin' : 'Sin'} sesión el {new Set(receso.map((r) => r.sin_taller)).size > 1 && !esVacacion(receso[0]) ? receso.map((r) => fechaLarga(r.fecha, false) + ', ' + motivoReceso(r)).join(', ni el ') : receso.map((r) => fechaLarga(r.fecha, false)).join(' y el ') + (esVacacion(receso[0]) ? '' : ' ' + motivoReceso(receso[0]))}.{(() => { const m = material.sesiones.filter((x) => receso.some((r) => r.fecha === x.fecha)); return m.length > 0 && <> El material de {m.length === 1 ? 'la sesión' : 'las sesiones'} {' ' + m.map((x) => x.sesion).join(' y ')} puede consultarse <a href="/taller-literario/material" class="enlace">en línea</a>.</>; })()}</li>}
+                    {receso.length > 0 && <li class="rounded-pieza border border-dashed border-linea px-5 py-4 text-sm text-tenue">{esVacacion(receso[0]) ? 'Vacaciones de invierno: sin' : 'Sin'} sesión {new Set(receso.map((r) => r.sin_taller)).size > 1 && !esVacacion(receso[0]) ? 'el ' + receso.map((r) => fechaLarga(r.fecha, false) + ', ' + motivoReceso(r)).join(', ni el ') : fechasReceso(receso) + (esVacacion(receso[0]) ? '' : ' ' + motivoReceso(receso[0]))}.{(() => { const m = material.sesiones.filter((x) => receso.some((r) => r.fecha === x.fecha)); return m.length > 0 && <> El material de {m.length === 1 ? 'la sesión' : 'las sesiones'} {' ' + m.map((x) => x.sesion).join(' y ')} puede consultarse <a href="/taller-literario/material" class="enlace">en línea</a>.</>; })()}</li>}
                     <li data-fecha={s.fecha} id={`sesion-${s.sesion}`} class:list={['sesion group rounded-pieza border bg-superficie transition', proxima?.fecha === s.fecha ? 'border-naranja shadow-alta' : 'border-linea']}>
                       <details>
                         <summary class="grid cursor-pointer list-none grid-cols-[3.5rem_1fr_auto] items-start gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">

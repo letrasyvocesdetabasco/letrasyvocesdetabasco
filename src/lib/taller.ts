@@ -31,9 +31,14 @@ export function sesionVigente(hoy = hoyMx()) {
 /** Motivo legible de un sábado sin sesión. */
 export function esVacacion(s: Sesion) { return (s.sin_taller || '').startsWith('Vacaciones'); }
 export function motivoReceso(s: Sesion) {
-  if (esVacacion(s)) return 'por vacaciones de la UJAT';
+  if (esVacacion(s)) return 'por vacaciones de invierno';
   const m = (s.sin_taller || '').trim();
   return m ? 'por ' + m.charAt(0).toLowerCase() + m.slice(1) : 'por ajustes en la programación de la sede';
+}
+/** «el 14 de noviembre», «el 26 de diciembre y el 2 de enero» o, si son más de dos sábados seguidos, «del 12 de diciembre al 2 de enero de 2027». */
+export function fechasReceso(r: Sesion[]) {
+  if (r.length > 2) return `del ${fechaLarga(r[0].fecha, false)} al ${fechaLarga(r[r.length - 1].fecha, false)}`;
+  return 'el ' + r.map((x) => fechaLarga(x.fecha, false)).join(' y el ');
 }
 export function modulos() {
   const m = new Map<string, { modulo: string; nombre: string; sesiones: Sesion[] }>();

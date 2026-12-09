@@ -157,6 +157,11 @@
     },
     {
       "fecha": "2026-12-12",
+      "sesion": null,
+      "sin_taller": "Vacaciones de invierno"
+    },
+    {
+      "fecha": "2026-12-12",
       "sesion": 14,
       "modulo": "III",
       "modulo_nombre": "Ensayo y filosofía de la prosa",
@@ -164,6 +169,11 @@
       "eje": "Cómo incorporar lecturas, citas y datos científicos o históricos sin caer en la aridez del tratado académico ni en la pedantería. El arte de la digresión con brújula y la complicidad con el lector.",
       "lecturas": "Hugo Hiriart, El arte de la dedicatoria; Gabriel Zaid, selecciones de Los demasiados libros y Este era un gato.",
       "ejercicio": "Redacción de dos cuartillas argumentativas donde se entrelace una referencia cultural o libresca con una anécdota personal cómica o desconcertante."
+    },
+    {
+      "fecha": "2026-12-19",
+      "sesion": null,
+      "sin_taller": "Vacaciones de invierno"
     },
     {
       "fecha": "2026-12-19",
