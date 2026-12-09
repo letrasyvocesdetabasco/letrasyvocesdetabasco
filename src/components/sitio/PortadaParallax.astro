@@ -1,0 +1,130 @@
+---
+// Portada editorial 2.5D con tres planos reales de profundidad (z-scene, z-mid y z-near)
+// y titular intercalado en Z, siguiendo la paleta 70/20/10 del Manual de Marca LVT.
+import { ANIMALIA } from '../../data/animalia';
+const P = ANIMALIA.presentacion;
+---
+<section id="portada-parallax" class="escena-parallax relative isolate -mt-px border-b border-linea" data-parallax-escena>
+  <!-- Plano 1: Escena base (z-scene) -->
+  <div class="capa-25d -z-30" data-capa-z="scene" aria-hidden="true">
+    <img src="/assets/parallax/lvt-portada-scene.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-[65%_center]" />
+  </div>
+
+  <!-- Plano 2: Mesa editorial en primer plano medio (z-mid) -->
+  <div class="capa-25d -z-20 hidden sm:block" data-capa-z="mid" aria-hidden="true">
+    <img src="/assets/parallax/lvt-portada-mid.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-right-bottom opacity-95" />
+  </div>
+
+  <!-- Velo crema editorial únicamente para garantizar contraste tipográfico en la zona de lectura -->
+  <div class="velo-editorial -z-10" aria-hidden="true"></div>
+
+  <!-- Plano intermedio: Titular monumental y llamado editorial en Z-sandwich -->
+  <div class="envoltura relative z-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+    <div class="max-w-[39rem]">
+      <p class="etiqueta entra" style="--i:0">Sociedad de Escritores · Villahermosa · desde 1987</p>
+      <h1 class="titular-hero mt-6 text-tinta" data-qa-texto="portada-titulo">
+        <span class="linea-revela visto"><span style="--i:0">La literatura</span></span>
+        <span class="linea-revela visto"><span style="--i:1">de Tabasco</span></span>
+        <span class="linea-revela visto"><span style="--i:2"><em class="!text-naranja-tinta dark:!text-naranja">tiene casa.</em></span></span>
+      </h1>
+      <p class="entra mt-6 max-w-[33rem] font-serif text-[1.35rem] italic leading-snug text-grafito sm:text-[1.55rem]" style="--i:2" data-qa-texto="portada-bajada">
+        Formamos escritores, editamos antologías y preservamos la memoria de quienes hicieron de esta tierra de agua una tierra de palabras.
+      </p>
+
+      <div class="entra mt-8 flex flex-wrap items-center gap-3" style="--i:3">
+        <a href={ANIMALIA.lector} class="boton-primario !min-h-[52px] !px-7 !text-[0.95rem]">Leer «Animalia Literaria»</a>
+        <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[52px] !px-6 !text-[0.95rem]">Presentación · 11 dic</a>
+        <a href="/taller-literario#inscripcion" class="boton-contorno !min-h-[52px] !px-6 !text-[0.95rem]">Taller gratuito</a>
+      </div>
+
+      <div class="entra mt-7 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-linea bg-superficie/92 px-4 py-3 text-sm text-grafito backdrop-blur-sm max-sm:pr-14" style="--i:4" data-qa-texto="portada-aviso">
+        <span class="font-display font-bold uppercase tracking-[0.08em] text-naranja-tinta">{P.diaSemana} {P.fecha} · {P.hora}</span>
+        <span aria-hidden="true" class="hidden text-tenue sm:inline">·</span>
+        <span>{P.sede} · {P.acceso}</span>
+        <a href={`${ANIMALIA.ficha}#presentacion`} class="enlace">Ver programa →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plano 3: Follaje de ceiba y maculís cercano al lente (z-near, encima en el borde derecho) -->
+  <div class="capa-25d z-20 hidden md:block" data-capa-z="near" aria-hidden="true">
+    <img src="/assets/parallax/lvt-portada-near.webp" alt="" width="1920" height="1080" fetchpriority="high" class="object-right-top" />
+  </div>
+</section>
+
+<script>
+  function initPortadaParallax() {
+    const escena = document.querySelector<HTMLElement>('[data-parallax-escena]');
+    if (!escena || escena.dataset.listo) return;
+    escena.dataset.listo = '1';
+
+    const scene = escena.querySelector<HTMLElement>('[data-capa-z="scene"]');
+    const mid = escena.querySelector<HTMLElement>('[data-capa-z="mid"]');
+    const near = escena.querySelector<HTMLElement>('[data-capa-z="near"]');
+
+    const params = new URLSearchParams(location.search);
+    const pParam = params.get('p');
+    const esCaptura = params.get('screenshot') === '1';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || params.get('reducedMotion') === '1';
+
+    let px = 0;
+    let py = 0;
+    let raf = 0;
+
+    const pintar = (pForzado?: number) => {
+      raf = 0;
+      if (reduce) {
+        if (scene) scene.style.transform = '';
+        if (mid) mid.style.transform = '';
+        if (near) near.style.transform = '';
+        return;
+      }
+      const alto = Math.max(1, escena.offsetHeight);
+      const p = pForzado !== undefined ? pForzado : Math.max(0, Math.min(1.2, window.scrollY / alto));
+      if (scene) scene.style.transform = `translate3d(${(px * -6).toFixed(1)}px, ${(p * 26 + py * -4).toFixed(1)}px, 0) scale(1.03)`;
+      if (mid) mid.style.transform = `translate3d(${(px * 12).toFixed(1)}px, ${(p * -42 + py * 8).toFixed(1)}px, 0)`;
+      if (near) near.style.transform = `translate3d(${(px * 22 + p * 24).toFixed(1)}px, ${(p * -76 + py * 14).toFixed(1)}px, 0)`;
+    };
+
+    const solicitar = () => { if (!raf) raf = requestAnimationFrame(() => pintar()); };
+
+    const alMover = (e: PointerEvent) => {
+      const r = escena.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      px = (e.clientX - r.left) / r.width - 0.5;
+      py = (e.clientY - r.top) / r.height - 0.5;
+      solicitar();
+    };
+
+    if (pParam !== null && Number.isFinite(Number(pParam))) {
+      pintar(Number(pParam));
+    } else {
+      pintar();
+    }
+
+    if (!reduce) {
+      window.addEventListener('scroll', solicitar, { passive: true });
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        escena.addEventListener('pointermove', alMover, { passive: true });
+      }
+    }
+
+    if (esCaptura) {
+      Promise.all([
+        document.fonts?.ready ?? Promise.resolve(),
+        ...Array.from(escena.querySelectorAll('img')).map((img) =>
+          img.complete ? Promise.resolve() : new Promise((res) => { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); })
+        ),
+      ]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.body.id = 'screenshot-ready';
+      })));
+    }
+
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('scroll', solicitar);
+      escena.removeEventListener('pointermove', alMover);
+      if (raf) cancelAnimationFrame(raf);
+    }, { once: true });
+  }
+  document.addEventListener('astro:page-load', initPortadaParallax);
+</script>

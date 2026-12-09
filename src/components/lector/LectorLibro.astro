@@ -78,6 +78,7 @@ const datos = { ...manifiesto, titulo, clave, romanas, indice: indice.map((e) =>
   <footer class="relative z-20 flex shrink-0 items-center gap-3 border-t border-white/10 bg-[#171513]/90 px-4 py-3 backdrop-blur sm:gap-5 sm:px-6" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem)">
     <span class="hidden w-28 shrink-0 text-xs text-white/50 sm:block" data-l-folio>Portada</span>
     <input type="range" min="0" max={total - 1} value="0" step="1" data-l-barra class="lector-barra h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-white/15" aria-label="Ir a la página" />
+    <span class="hidden text-[0.7rem] text-white/45 md:inline">Solo lectura en pantalla</span>
     <span class="w-24 shrink-0 text-right text-xs text-white/70 numero sm:w-28" data-l-cuenta>1 / {total}</span>
   </footer>
 
@@ -214,9 +215,11 @@ const datos = { ...manifiesto, titulo, clave, romanas, indice: indice.map((e) =>
         const dx0 = Math.round(col * TW * s), dx1 = Math.round((col + 1) * TW * s), dy0 = Math.round(fil * TH * (h / D.alto)), dy1 = Math.round((fil + 1) * TH * (h / D.alto));
         x.drawImage(bm, sx, sy, TW, TH, dx0, dy0, dx1 - dx0, dy1 - dy0);
       }
-      if (i > 0 && i < ULTIMA) { // marca de lectura en el margen inferior
-        x.fillStyle = 'rgba(80,72,64,.32)'; x.font = `${Math.max(7, anchoHoja * 0.016) * dpr()}px Inter, system-ui, sans-serif`; x.textAlign = 'center';
-        x.fillText(`${D.titulo} · Letras y Voces de Tabasco · lectura en línea`, w / 2, h - Math.max(6, altoHoja * 0.012) * dpr());
+      if (i > 0 && i < ULTIMA) { // marca de lectura en el margen inferior y centro sutil horizontal (sin inclinación)
+        x.fillStyle = 'rgba(80,72,64,.34)'; x.font = `${Math.max(7, anchoHoja * 0.016) * dpr()}px Inter, system-ui, sans-serif`; x.textAlign = 'center';
+        x.fillText(`${D.titulo} · Letras y Voces de Tabasco · solo lectura en línea`, w / 2, h - Math.max(6, altoHoja * 0.012) * dpr());
+        x.fillStyle = 'rgba(80,72,64,.028)'; x.font = `${Math.max(10, anchoHoja * 0.022) * dpr()}px Inter, system-ui, sans-serif`;
+        x.fillText('LETRAS Y VOCES DE TABASCO · SOLO LECTURA EN LÍNEA', w / 2, h * 0.52);
       }
     }
 
@@ -324,13 +327,22 @@ const datos = { ...manifiesto, titulo, clave, romanas, indice: indice.map((e) =>
       if (Date.now() - t0 < 350 && Math.abs(dx) < 8) { const r = escudo.getBoundingClientRect(); const rel = (e.clientX - r.left) / r.width; if (rel > 0.62) ir(siguiente(actual, 1)); else if (rel < 0.38) ir(siguiente(actual, -1)); }
     });
 
-    // Protección de lectura: sin menú contextual, arrastre, guardado ni impresión
+    // Protección de lectura: sin menú contextual, copia, arrastre, guardado, extracción de lienzo ni impresión
+    for (const cv of [cIzq, cDer, caraF, caraR]) {
+      try {
+        Object.defineProperty(cv, 'toDataURL', { value: () => '', configurable: false });
+        Object.defineProperty(cv, 'toBlob', { value: (cb: BlobCallback) => cb?.(null), configurable: false });
+      } catch {}
+    }
     const aviso = (t: string) => { const a = $<HTMLElement>('[data-l-aviso]'); a.textContent = t; a.style.opacity = '1'; clearTimeout((a as any)._t); (a as any)._t = setTimeout(() => (a.style.opacity = '0'), 2400); };
-    raiz.addEventListener('contextmenu', (e) => { e.preventDefault(); aviso('Este libro se lee en línea; no se puede descargar.'); });
+    raiz.addEventListener('contextmenu', (e) => { e.preventDefault(); aviso('Este libro es de lectura exclusiva en pantalla; no se puede descargar.'); });
     raiz.addEventListener('dragstart', (e) => e.preventDefault());
+    raiz.addEventListener('copy', (e) => { e.preventDefault(); aviso('Este libro es de lectura exclusiva en pantalla; no se puede descargar.'); });
+    raiz.addEventListener('cut', (e) => { e.preventDefault(); aviso('Este libro es de lectura exclusiva en pantalla; no se puede descargar.'); });
     const teclas = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(k)) { e.preventDefault(); aviso('Este libro solo puede leerse en línea.'); return; }
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u', 'c', 'a'].includes(k)) { e.preventDefault(); aviso('Este libro solo puede leerse en línea; no está disponible para descarga.'); return; }
+      if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) { e.preventDefault(); aviso('Este libro es de lectura exclusiva en pantalla.'); return; }
       if ((e.target as HTMLElement).tagName === 'INPUT') return;
       if (k === 'arrowright' || k === 'pagedown' || k === ' ') { e.preventDefault(); ir(siguiente(actual, 1)); }
       else if (k === 'arrowleft' || k === 'pageup') { e.preventDefault(); ir(siguiente(actual, -1)); }
