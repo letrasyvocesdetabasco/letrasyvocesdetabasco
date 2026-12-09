@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Libro3D from '../../../components/sitio/Libro3D.astro';
-import { ANIMALIA, INDICE_ANIMALIA, TEXTOS_ANIMALIA, AUTORES_ANIMALIA } from '../../../data/animalia';
+import { ANIMALIA, INDICE_ANIMALIA, TEXTOS_ANIMALIA, AUTORES_ANIMALIA, RETRATOS_ANIMALIA } from '../../../data/animalia';
 import { personaPorNombre, iniciales } from '../../../lib/personas';
 import { wa, SITIO } from '../../../lib/sitio';
 
@@ -9,7 +9,7 @@ const A = ANIMALIA;
 const P = A.presentacion;
 const narrativa = TEXTOS_ANIMALIA.filter((t) => t.parte === 'narrativa');
 const lirica = TEXTOS_ANIMALIA.filter((t) => t.parte === 'lirica');
-const autores = AUTORES_ANIMALIA.map((nombre) => ({ nombre, socio: personaPorNombre(nombre), textos: TEXTOS_ANIMALIA.filter((t) => t.autor === nombre) }));
+const autores = AUTORES_ANIMALIA.map((nombre) => { const socio = personaPorNombre(nombre); return { nombre, socio, foto: socio?.foto ?? RETRATOS_ANIMALIA[nombre], textos: TEXTOS_ANIMALIA.filter((t) => t.autor === nombre) }; });
 const liliana = personaPorNombre(A.prologuista);
 const prologo = INDICE_ANIMALIA.find((e) => e.titulo === 'Prólogo')!;
 const abierta = A.lecturaAbierta;
@@ -191,8 +191,8 @@ const jsonLd = [
       {autores.map((x, i) => (
         <li class="aparece" style={`--i:${i % 8}`}>
           <a href={x.socio ? `/autores#${x.socio.id}` : abierta ? `${A.lector}?p=${x.textos[0].pagina}` : '#indice'} class="group flex items-center gap-4">
-            {x.socio?.foto
-              ? <img src={x.socio.foto} alt={`Retrato de ${x.nombre}`} loading="lazy" class="retrato h-20 w-16 shrink-0 rounded-xl object-top group-hover:grayscale-0" width="160" height="200" />
+            {x.foto
+              ? <img src={x.foto} alt={`Retrato de ${x.nombre}`} loading="lazy" class="retrato h-20 w-16 shrink-0 rounded-xl object-top group-hover:grayscale-0" width="160" height="200" />
               : <span class="grid h-20 w-16 shrink-0 place-items-center rounded-xl bg-noche font-display text-lg font-bold text-naranja">{iniciales(x.nombre)}</span>}
             <span class="min-w-0">
               <span class="block font-display text-[0.98rem] font-bold leading-tight group-hover:text-naranja-tinta">{x.nombre}</span>

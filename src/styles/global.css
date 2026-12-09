@@ -42,7 +42,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scrollbar-color: rgb(var(--linea)) rgb(var(--fondo)); }
   body {
     background: rgb(var(--fondo)); color: rgb(var(--tinta));
-    font-family: Inter, system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.65;
+    font-family: Inter, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.65;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
   }
   h1, h2, h3, h4 { font-family: Montserrat, system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
@@ -62,7 +62,7 @@
   .envoltura-ancha { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8; }
 
   /* Etiqueta editorial: filete fino naranja + versalitas espaciadas */
-  .etiqueta { @apply inline-flex items-center gap-2.5 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-grafito; }
+  .etiqueta { @apply inline-flex items-center gap-2.5 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-grafito; }
   .etiqueta::before { content: ""; @apply h-px w-6 shrink-0 bg-naranja; }
   .etiqueta-clara { @apply text-white/80; }
 
@@ -92,11 +92,19 @@
   .filete-editorial { @apply border-y border-linea bg-superficie/70; }
   .papel-fino { @apply rounded-[1.5rem] border border-linea bg-superficie shadow-suave; }
 
+  /* Lo que anuncia una fecha se oculta solo cuando esa fecha ya pasó (atributo data-vence) */
+  [data-vencido] { display: none !important; }
+
   /* Escenario 2.5D parallax (nano-banana-parallax) */
   .escena-parallax { position: relative; overflow: hidden; background: rgb(var(--fondo)); }
   .escena-parallax .capa-25d { position: absolute; inset: -4%; width: 108%; height: 108%; pointer-events: none; will-change: transform; transition: transform 120ms linear; }
   .escena-parallax .capa-25d img { width: 100%; height: 100%; object-fit: cover; }
-  .escena-parallax .velo-editorial { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(98deg, rgb(253 251 247 / 0.96) 0%, rgb(253 251 247 / 0.88) 46%, rgb(253 251 247 / 0.25) 76%, transparent 100%); }
+  .escena-parallax .velo-editorial { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(98deg, rgb(253 251 247 / 0.96) 0%, rgb(253 251 247 / 0.9) 40%, rgb(253 251 247 / 0.3) 64%, rgb(253 251 247 / 0.06) 100%); }
+  .escena-parallax .libro-portada { will-change: transform; transition: transform 120ms linear; }
+  .escena-parallax .libro-portada .libro3d { --w: clamp(15rem, 21vw, 19.5rem); }
+  /* En la portada el libro se ve de frente y derecho: sin inclinaciones, solo el canto de las páginas */
+  .escena-parallax .libro-portada .libro3d-cuerpo { transform: none; }
+  .escena-parallax .libro-portada .libro3d:hover .libro3d-cuerpo, .escena-parallax .libro-portada .libro3d:focus-visible .libro3d-cuerpo { transform: translateY(-6px); }
   html.modo-nocturno .escena-parallax .velo-editorial { background: linear-gradient(98deg, rgb(22 21 20 / 0.9) 0%, rgb(22 21 20 / 0.76) 46%, rgb(22 21 20 / 0.48) 78%, rgb(22 21 20 / 0.42) 100%); }
   html.modo-nocturno .escena-parallax .capa-25d img { filter: brightness(0.76) contrast(1.04); }
   @media (prefers-reduced-motion: reduce) {
@@ -110,7 +118,7 @@
   .retrato-vivo { @apply grayscale-0; }
 
   .prosa p + p { @apply mt-4; }
-  .prosa { @apply max-w-lectura text-[1.0625rem] leading-[1.75] text-grafito; }
+  .prosa { @apply max-w-lectura text-[1.1875rem] leading-[1.75] text-grafito; }
   .prosa strong { @apply font-semibold text-tinta; }
   .prosa a { @apply enlace; }
 

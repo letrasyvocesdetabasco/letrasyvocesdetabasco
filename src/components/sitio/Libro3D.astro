@@ -1,10 +1,10 @@
 ---
 // Portada de libro en 3D con cantos de páginas, brillo y giro que sigue al cursor.
-interface Props { src: string; alt: string; ancho: number; alto: number; href?: string; etiqueta?: string }
-const { src, alt, ancho, alto, href, etiqueta } = Astro.props;
+interface Props { src: string; alt: string; ancho: number; alto: number; href?: string; etiqueta?: string; fijo?: boolean }
+const { src, alt, ancho, alto, href, etiqueta, fijo = false } = Astro.props;
 const Enlace = href ? 'a' : 'div';
 ---
-<Enlace {...(href ? { href, 'aria-label': etiqueta } : {})} class="libro3d" data-libro3d style={`aspect-ratio: ${ancho} / ${alto}`}>
+<Enlace {...(href ? { href, 'aria-label': etiqueta } : {})} class="libro3d" data-libro3d data-fijo={fijo ? '' : undefined} style={`aspect-ratio: ${ancho} / ${alto}`}>
   <span class="libro3d-cuerpo">
     <img src={src} alt={alt} class="libro3d-frente" width={ancho} height={alto} fetchpriority="high" />
     <span class="libro3d-brillo" aria-hidden="true"></span>
@@ -27,7 +27,7 @@ const Enlace = href ? 'a' : 'div';
 </style>
 <script>
   function init() {
-    const l = document.querySelector<HTMLElement>('[data-libro3d]'); if (!l || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const l = document.querySelector<HTMLElement>('[data-libro3d]'); if (!l || l.dataset.fijo !== undefined || !matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = l.querySelector<HTMLElement>('.libro3d-cuerpo')!;
     l.addEventListener('pointermove', (e) => { const r = l.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; c.style.transform = `rotateY(${-10 + x * 18}deg) rotateX(${3 - y * 8}deg)`; });
     l.addEventListener('pointerleave', () => { c.style.transform = ''; });
