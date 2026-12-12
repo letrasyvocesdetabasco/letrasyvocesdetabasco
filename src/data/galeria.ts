@@ -20,6 +20,82 @@ export interface AlbumEvento {
 }
 
 export const ALBUMES_EVENTOS: AlbumEvento[] = [
+  // Álbum Animalia Literaria (11-dic-2026)
+  {
+    id: 'animalia',
+    titulo: 'Presentación «Animalia Literaria»',
+    subtitulo: 'Antología de Poesía y Narrativa',
+    categoriaBadge: 'Presentación Editorial',
+    lugar: 'Librería Universitaria UJAT · Villahermosa',
+    fecha: '11 de Diciembre de 2026',
+    portada: '/assets/galeria/evento_animalia_01.jpg',
+    resumen: 'Presentación de «Animalia Literaria»: diecinueve textos y dieciséis voces en diálogo con el reino animal, primer libro de la Mesa Directiva 2026–2029. Fotografías: Diario Presente.',
+    fotos: [
+      {
+        src: '/assets/galeria/evento_animalia_01.jpg',
+        titulo: 'Autoras, autores e invitados',
+        descripcion: 'Fotografía de grupo al cierre de la presentación, con los reconocimientos y el libro en mano. Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_02.jpg',
+        titulo: 'Presentación del libro',
+        descripcion: 'Mesa de presentación y diálogo con el público. Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_03.jpg',
+        titulo: 'Reconocimiento a Arlette Alana Pérez Ruiz',
+        descripcion: 'Entrega de reconocimiento a la autora de «Huella». Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_04.jpg',
+        titulo: 'El público',
+        descripcion: 'Asistentes a la presentación en la Librería Universitaria. Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_05.jpg',
+        titulo: 'Reconocimiento a Juan Manuel Canepa Bertolini',
+        descripcion: 'Entrega de reconocimiento al autor de «Playeros amantes». Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_06.jpg',
+        titulo: 'Reconocimiento a Nadya Vanessa Ortiz Moya',
+        descripcion: 'Entrega de reconocimiento a la autora de «Haikus a Villahermosa» y «A una libélula». Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_07.jpg',
+        titulo: 'Reconocimiento a Natalia Morales Sosa',
+        descripcion: 'Entrega de reconocimiento a la autora de «Mi dulce Caramelo». Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_08.jpg',
+        titulo: 'Lectores y amigos',
+        descripcion: 'El público acompañó la lectura de los textos de la antología. Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/galeria/evento_animalia_09.jpg',
+        titulo: 'Voces de Animalia Literaria',
+        descripcion: 'Autoras y autores con sus reconocimientos frente al cartel de la presentación. Foto: Diario Presente.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      }
+    ]
+  },
   // Álbum 1
   {
     id: 'cacao',
