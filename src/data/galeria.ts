@@ -28,9 +28,65 @@ export const ALBUMES_EVENTOS: AlbumEvento[] = [
     categoriaBadge: 'Presentación Editorial',
     lugar: 'Librería Universitaria UJAT · Villahermosa',
     fecha: '11 de Diciembre de 2026',
-    portada: '/assets/galeria/evento_animalia_01.jpg',
-    resumen: 'Presentación de «Animalia Literaria»: diecinueve textos y dieciséis voces en diálogo con el reino animal, primer libro de la Mesa Directiva 2026–2029. Fotografías: Diario Presente.',
+    portada: '/assets/animalia/presentacion/01.webp',
+    resumen: 'Presentación de «Animalia Literaria»: diecinueve textos y dieciséis voces en diálogo con el reino animal, primer libro de la Mesa Directiva 2026–2029. Fotografías compartidas por Abigail Vázquez Rodríguez y de Diario Presente.',
     fotos: [
+      {
+        src: '/assets/animalia/presentacion/01.webp',
+        titulo: 'Foto de grupo',
+        descripcion: 'Autoras, autores, invitados y público al cierre de la presentación. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/02.webp',
+        titulo: 'Las voces de Animalia',
+        descripcion: 'Autoras y autores con sus reconocimientos. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/03.webp',
+        titulo: 'El libro',
+        descripcion: 'Ejemplares de Animalia Literaria en la mesa de presentación. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/04.webp',
+        titulo: 'La sala',
+        descripcion: 'La Librería Universitaria UJAT, con el público atento. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/06.webp',
+        titulo: 'La conducción',
+        descripcion: 'Abigail Vázquez Rodríguez, maestra de ceremonias. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/13.webp',
+        titulo: 'Conversatorio',
+        descripcion: 'Risas y anécdotas en el diálogo con el público. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/15.webp',
+        titulo: 'La voz del público',
+        descripcion: 'Una lectora comparte su comentario. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
+      {
+        src: '/assets/animalia/presentacion/16.webp',
+        titulo: 'El público',
+        descripcion: 'Aplausos para las voces de Animalia. Foto compartida por Abigail Vázquez Rodríguez.',
+        lugar: 'Librería Universitaria UJAT',
+        fecha: '11 de Diciembre de 2026'
+      },
       {
         src: '/assets/galeria/evento_animalia_01.jpg',
         titulo: 'Autoras, autores e invitados',

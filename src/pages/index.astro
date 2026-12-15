@@ -65,7 +65,7 @@ const areas = [
           <img src={ANIMALIA.portada} alt="Portada oficial de Animalia Literaria" loading="eager" width="1200" height="1840" class="w-full rounded-[2px_8px_8px_2px] border border-linea shadow-[0_24px_50px_-22px_rgb(34_34_34/0.45)] transition duration-500 ease-suave group-hover:-translate-y-1" />
         </a>
         <div>
-          <p class="etiqueta">Presentación editorial y lectura en línea</p>
+          <p class="etiqueta">Presentado con éxito · lectura en línea</p>
           <h2 class="mt-4 font-display text-4xl font-extrabold leading-[1.02] text-tinta sm:text-5xl">Animalia <span class="font-serif font-medium italic text-naranja-tinta dark:text-naranja">Literaria</span></h2>
           <p class="mt-3 font-serif text-xl italic text-grafito">«{P.lema}»</p>
           <p class="mt-4 max-w-2xl text-lg leading-relaxed text-grafito">
@@ -74,11 +74,11 @@ const areas = [
 
           <dl class="mt-6 grid gap-3 border-y border-linea py-5 sm:grid-cols-3 sm:gap-6">
             <div>
-              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Fecha y hora</dt>
-              <dd class="mt-1 font-display text-lg font-bold text-naranja-tinta dark:text-naranja">{P.diaSemana} 11 de dic · {P.hora}</dd>
+              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Presentado</dt>
+              <dd class="mt-1 font-display text-lg font-bold text-naranja-tinta dark:text-naranja">11 de diciembre de 2026</dd>
             </div>
             <div>
-              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Sede · {P.acceso}</dt>
+              <dt class="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-tenue">Sede</dt>
               <dd class="mt-1 font-display text-lg font-bold text-tinta">{P.sede}</dd>
               <dd class="text-[0.95rem] text-grafito">Av. 27 de Febrero 626, Centro</dd>
             </div>
@@ -91,9 +91,8 @@ const areas = [
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href={ANIMALIA.lector} class="boton-primario !min-h-[50px] !px-7">Leer el libro en línea</a>
-            <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[50px] !px-6" data-vence={P.fechaIso}>Programa del 11 de dic</a>
+            <a href={`${ANIMALIA.ficha}#presentacion`} class="boton-oscuro !min-h-[50px] !px-6">Fotos y crónica de la presentación</a>
             <a href={ANIMALIA.ficha} class="boton-contorno !min-h-[50px] !px-6">Índice y autores</a>
-            <a href={P.mapa} target="_blank" rel="noopener" class="enlace ml-1 text-sm">Cómo llegar ↗</a>
           </div>
         </div>
       </div>
