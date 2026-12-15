@@ -10,7 +10,7 @@ export const ANIMALIA = {
   compilador: 'Juan David Pérez Cabrera',
   prologuista: 'Liliana Chuzeville Córdoba',
   edicion: 'Primera edición: agosto de 2026',
-  estado: 'Primera edición · presentación el viernes 11 de diciembre de 2026, 5:00 p. m.',
+  estado: 'Primera edición · presentada el 11 de diciembre de 2026 en la Librería Universitaria UJAT',
   /** Interruptor de la lectura en línea. Abierto en modo solo lectura sin descarga. */
   lecturaAbierta: true,
   avisoLectura: 'Edición completa disponible para lectura gratuita en pantalla. No está disponible para descarga.',
@@ -105,4 +105,61 @@ export const RETRATOS_ANIMALIA: Record<string, string> = {
   'Israel Mendoza Vázquez': '/assets/personas/israel-mendoza-vazquez.webp',
   'Flor de Liz Marín Hernández': '/assets/personas/flor-de-liz-marin-hernandez.webp',
   'Ana Luisa Mosqueda Caraveo': '/assets/personas/ana-luisa-mosqueda-caraveo.webp',
+};
+
+// Crónica de la presentación del 11 de diciembre de 2026 (fotos compartidas por Abigail Vázquez Rodríguez;
+// prensa: Diario Presente y su suplemento cultural Ventana Sur, núm. 122, 12-dic-2026).
+const FP = '/assets/animalia/presentacion/';
+export const CRONICA_ANIMALIA = {
+  titulo: 'Así presentamos Animalia Literaria',
+  fecha: 'Viernes 11 de diciembre de 2026',
+  sede: 'Librería Universitaria UJAT · Villahermosa, Tabasco',
+  parrafos: [
+    'La tarde del viernes 11 de diciembre, la Librería Universitaria de la Universidad Juárez Autónoma de Tabasco abrió sus puertas a las dieciséis voces de Animalia Literaria. Autoras, autores, lectores y amigos llenaron la sala para celebrar el primer libro de la Mesa Directiva 2026–2029.',
+    'Hubo mensaje institucional y presentación del libro, lectura en voz de sus autores, un conversatorio abierto con el público y la entrega de reconocimientos. La conducción estuvo a cargo de Abigail Vázquez Rodríguez.',
+  ],
+  cifras: [['19', 'textos'], ['16', 'voces'], ['5', 'lecturas en voz alta']] as [string, string][],
+  credito: 'Fotografías compartidas por Abigail Vázquez Rodríguez.',
+  fotos: [
+    { k: '01', t: 'Foto de grupo', d: 'Autoras, autores, invitados y público al cierre de la presentación.', ancho: true },
+    { k: '03', t: 'El libro', d: 'Ejemplares de Animalia Literaria en la mesa de presentación.' },
+    { k: '04', t: 'La sala', d: 'La Librería Universitaria UJAT, con el público atento.' },
+    { k: '06', t: 'La conducción', d: 'Abigail Vázquez Rodríguez, maestra de ceremonias.' },
+    { k: '07', t: 'Presentación del libro', d: 'Mensaje y presentación de la antología.', alto: true },
+    { k: '05', t: 'Voces en la mesa', d: 'Autoras y autores de la antología, listos para leer.' },
+    { k: '08', t: 'Lectura', d: 'Nadya Vanessa Ortiz Moya lee su obra.' },
+    { k: '09', t: 'Lectura', d: 'Arlette Alana Pérez Ruiz lee «Huella».' },
+    { k: '10', t: 'Lectura', d: 'Juan Manuel Canepa Bertolini lee «Playeros amantes».' },
+    { k: '11', t: 'Lectura', d: 'Natalia Morales Sosa lee «Mi dulce Caramelo».' },
+    { k: '12', t: 'Lectura', d: 'María de los Ángeles Cervantes Rosas lee su obra.' },
+    { k: '13', t: 'Conversatorio', d: 'Risas y anécdotas en el diálogo con el público.' },
+    { k: '14', t: 'Conversatorio', d: 'Natalia Morales Sosa responde al público.' },
+    { k: '15', t: 'La voz del público', d: 'Una lectora comparte su comentario.' },
+    { k: '16', t: 'El público', d: 'Aplausos para las voces de Animalia.' },
+    { k: '17', t: 'Reconocimiento', d: 'Nadya Vanessa Ortiz Moya recibe su reconocimiento.' },
+    { k: '18', t: 'Reconocimiento', d: 'Natalia Morales Sosa recibe su reconocimiento.' },
+    { k: '19', t: 'Reconocimiento', d: 'María de los Ángeles Cervantes Rosas recibe su reconocimiento.' },
+    { k: '20', t: 'Con el libro en la mano', d: 'María de los Ángeles Cervantes Rosas, autora de «El jaguar» y «Las patitas del jaguar».' },
+    { k: '21', t: 'Con el libro en la mano', d: 'Nadya Vanessa Ortiz Moya, autora de «Haikus a Villahermosa» y «A una libélula».' },
+    { k: '02', t: 'Las voces de Animalia', d: 'Autoras y autores con sus reconocimientos.', ancho: true },
+  ].map((f) => ({ ...f, src: `${FP}${f.k}.webp`, mini: `${FP}${f.k}_m.webp` })),
+  prensa: [
+    {
+      medio: 'Ventana Sur · suplemento cultural de Diario Presente',
+      titulo: 'La fábula de sabernos humanos: Animalia Literaria, de autoría colectiva',
+      autor: 'Abigail Vázquez Rodríguez',
+      fecha: 'Sábado 12 de diciembre de 2026 · núm. 122, página 7',
+      cita: 'Su lectura permite advertir cuánto de nuestra historia depositamos en los animales que escribimos',
+      imagen: '/assets/animalia/prensa/ventanasur_resena.jpg',
+      portada: '/assets/animalia/prensa/ventanasur_portada.jpg',
+      url: 'https://ventanasur.com',
+    },
+    {
+      medio: 'Diario Presente',
+      titulo: 'La Sociedad de Escritores Letras y Voces de Tabasco A.C. realizó la presentación del libro Animalia Literaria',
+      autor: 'Nota y fotografías',
+      fecha: 'Viernes 11 de diciembre de 2026',
+      url: 'https://www.facebook.com/share/p/1ANJjxnnzZ/',
+    },
+  ],
 };
