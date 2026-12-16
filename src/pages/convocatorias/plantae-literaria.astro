@@ -1,0 +1,252 @@
+---
+// Convocatoria «PLANTAE LITERARIA» (abre el 24-dic-2026, cierra el 31-mar-2027 23:59 h).
+// Los textos de las bases se copian tal cual del PDF oficial; solo se ordenan en secciones.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EstadoConvocatoria from '../../components/sitio/EstadoConvocatoria.astro';
+import CuentaRegresiva from '../../components/sitio/CuentaRegresiva.astro';
+import CompartirConvocatoria from '../../components/sitio/CompartirConvocatoria.astro';
+import { convocatoria, faseConvocatoria } from '../../data/convocatorias';
+
+const c = convocatoria('plantae-literaria');
+const otra = convocatoria('mujeres-incandescentes');
+const f = faseConvocatoria(c);
+const fuera = (x: string) => (x.split(' ').includes(f) ? {} : { 'data-fuera': '' });
+const correo = 'contacto@letrasyvocesdetabasco.org';
+const mailto = (asunto: string) => `mailto:${correo}?subject=${encodeURIComponent(asunto)}`;
+const asuntos = [['Narrativa', 'NARRATIVA - PLANTAE LITERARIA'], ['Poesía', 'POESÍA - PLANTAE LITERARIA']];
+const flora = ['La ceiba', 'La nochebuena', 'El cempasúchil', 'El cuajinicuil (jinicuil)', 'El cacao', 'El macuilís', 'La pitaya', 'Flores de traspatio', 'Árboles de nuestra memoria'];
+const lista: { grupo: string; ejemplo?: string; items: string[] }[] = [
+  { grupo: 'Tu texto', items: ['Obra estrictamente inédita', 'Tema: Flora de México', 'Narrativa (cuento o ensayo creativo): máximo 2,000 palabras', 'Poesía (verso o prosa poética): máximo equivalente a 5 cuartillas', 'Arial 12, interlineado 1.5, margen estándar', 'Redacción y ortografía impecables'] },
+  { grupo: 'Archivo Obra (PDF)', ejemplo: 'LaCeiba_Sagrada.pdf', items: ['Firmado solo con seudónimo'] },
+  { grupo: 'Archivo Plica (PDF)', ejemplo: 'Plica_Sagrada.pdf', items: ['Nombre real', 'Seudónimo', 'Teléfono', 'INE', 'Semblanza (máx. 6 líneas)', 'Foto de alta resolución (frente o medio cuerpo, fondo blanco, formato PNG)'] },
+  { grupo: 'El correo', items: [`Dirigido a ${correo}`, 'Asunto exacto: <span class="whitespace-nowrap">NARRATIVA - PLANTAE LITERARIA</span> o <span class="whitespace-nowrap">POESÍA - PLANTAE LITERARIA</span>', 'Los dos archivos PDF adjuntos'] },
+];
+const fechas = [
+  { dia: '24', mes: 'dic 2026', titulo: 'Apertura · Nochebuena', detalle: 'Jueves 24 de diciembre de 2026. Abre la recepción de textos.' },
+  { dia: '31', mes: 'mar 2027', titulo: 'Cierre definitivo', detalle: 'Miércoles 31 de marzo de 2027 a las 23:59 h (hora del centro de México).' },
+  { dia: '15', mes: 'abr 2027', titulo: 'Comprobante de pago', detalle: 'Jueves 15 de abril de 2027. Plazo de los autores seleccionados, tras ser notificados.' },
+];
+const secciones = [['#tema', 'El tema'], ['#participantes', 'Participantes'], ['#categorias', 'Categorías y extensión'], ['#envio', 'Envío y plicas'], ['#fechas', 'Fechas clave'], ['#seleccion', 'Selección y cuota'], ['#premiacion', 'Premiación'], ['#descargas', 'Descargas']];
+const textoCompartir = `Convocatoria «PLANTAE LITERARIA», Segunda Antología Literaria Nacional 2026–2027 de Letras y Voces de Tabasco: poesía y narrativa sobre la Flora de México. Recepción de textos del 24 de diciembre de 2026 al 31 de marzo de 2027. Bases:`;
+---
+<BaseLayout
+  title="Plantae Literaria · Convocatoria de poesía y narrativa sobre la Flora de México · Letras y Voces de Tabasco"
+  description="Segunda Antología Literaria Nacional 2026–2027 de la Sociedad de Escritores Letras y Voces de Tabasco: poesía y narrativa inéditas sobre la Flora de México. Recepción de textos del 24 de diciembre de 2026 al 31 de marzo de 2027. Bases y cómo enviar tu obra."
+  image={c.og}
+>
+  <!-- PORTADA: FLORA AL ÓLEO SOBRE CREMA EDITORIAL -->
+  <section class="relative isolate overflow-hidden bg-crema text-carbon">
+    <img src="/assets/convocatorias/plantae_literaria_esquina.webp" alt="" aria-hidden="true" width="500" height="571" class="esquina-flor pointer-events-none absolute left-0 top-0 -z-10 hidden w-[14rem] md:block lg:w-[17rem]" />
+    <div class="envoltura relative pt-12 text-center sm:pt-16 lg:pt-20">
+      <nav class="entra flex flex-wrap items-center justify-center gap-2 text-xs text-[#555555]" aria-label="Migas" style="--i:0">
+        <a href="/convocatorias/" class="hover:text-[#222222]">Convocatorias</a><span>/</span><span>Plantae Literaria</span>
+      </nav>
+      <p class="entra mt-6 inline-flex items-center gap-2.5 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-[#555555] before:h-px before:w-6 before:bg-[#EF7B38] after:h-px after:w-6 after:bg-[#EF7B38]" style="--i:1">{c.tipo}</p>
+      <p class="entra mt-3 font-display text-sm font-bold uppercase tracking-[0.08em] text-[#222222]" style="--i:1">Sociedad de Escritores «Letras y Voces de Tabasco», A.C.</p>
+      <h1 class="titular-hero entra mx-auto mt-5 !text-[clamp(2.7rem,7vw,5.8rem)] text-[#222222]" style="--i:2">
+        Plantae <em class="!text-[#B8521A]">Literaria</em>
+      </h1>
+      <p class="entra mt-4 font-display text-base font-bold uppercase tracking-[0.1em] text-[#B8521A] sm:text-lg" style="--i:3">{c.subtitulo}</p>
+      <p class="entra mx-auto mt-4 max-w-[30ch] font-serif text-2xl italic leading-snug text-[#555555] sm:text-[1.75rem]" style="--i:4">«{c.lema}»</p>
+      <div class="entra mt-7" style="--i:5"><EstadoConvocatoria c={c} tono="crema" /></div>
+
+      <div class="entra mx-auto mt-10 grid max-w-5xl gap-6 border-t border-[#222222]/10 pt-8 text-left lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-10" style="--i:6">
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-5">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#555555]">Apertura · jueves</dt>
+            <dd class="mt-2 flex items-baseline gap-2"><span class="font-display text-5xl font-extrabold leading-none text-[#B8521A] numero">24</span><span class="font-display text-sm font-bold uppercase leading-tight">Diciembre<br />2026</span></dd>
+            <dd class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#B8521A]">Nochebuena</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#555555]">Cierre · miércoles 23:59 h</dt>
+            <dd class="mt-2 flex items-baseline gap-2"><span class="font-display text-5xl font-extrabold leading-none text-[#B8521A] numero">31</span><span class="font-display text-sm font-bold uppercase leading-tight">Marzo<br />2027</span></dd>
+          </div>
+          <div class="col-span-2">
+            <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-[#555555]">Envío de obras</dt>
+            <dd class="mt-2 break-words text-[0.95rem] font-semibold">{correo}</dd>
+            <dd class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#B8521A]">Narrativa y poesía inéditas</dd>
+          </div>
+        </dl>
+        <CuentaRegresiva c={c} tono="crema" />
+      </div>
+
+      <div class="entra mt-8 flex flex-wrap justify-center gap-3" style="--i:7">
+        <a href="#envio" class="boton-primario !min-h-[52px] !px-7">Cómo enviar mi obra</a>
+        <a href={c.pdf} download class="boton !min-h-[52px] border border-[#222222]/20 bg-white !px-6 text-[#222222] hover:border-[#EF7B38] hover:text-[#B8521A]">Descargar las bases (PDF)</a>
+      </div>
+    </div>
+    <img src="/assets/convocatorias/plantae_literaria_flores.webp" srcset="/assets/convocatorias/plantae_literaria_flores_movil.webp 900w, /assets/convocatorias/plantae_literaria_flores.webp 1600w" sizes="100vw" alt="Flora de México al óleo: nochebuenas, cempasúchil, cacao, jinicuil, pitaya y un libro abierto entre raíces" width="1600" height="640" fetchpriority="high" class="mx-auto -mt-4 block w-full max-w-[1600px]" />
+  </section>
+
+  <nav class="envoltura" aria-label="En esta página">
+    <div class="flex flex-wrap gap-2 border-b border-linea py-5">
+      {secciones.map(([h, t]) => <a href={h} class="chip hover:border-naranja">{t}</a>)}
+    </div>
+  </nav>
+
+  <!-- 01 · EL TEMA -->
+  <section id="tema" class="envoltura pt-14 sm:pt-20">
+    <div class="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-12">
+      <div>
+        <p class="etiqueta">01 · El tema</p>
+        <h2 class="titular-l mt-4">Flora de México</h2>
+      </div>
+      <p class="prosa">La temática central es <strong>Flora de México</strong>: textos que exploren el universo vegetal endémico, sagrado, medicinal o cotidiano del país: la <strong>ceiba</strong>, la <strong>nochebuena</strong>, el <strong>cempasúchil</strong>, el <strong>cuajinicuil</strong> (jinicuil), el <strong>cacao</strong>, el <strong>macuilís</strong>, la <strong>pitaya</strong>, flores de traspatio y árboles de nuestra memoria.</p>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {flora.map((t, i) => (
+        <li class:list={['aparece flex min-h-[6.5rem] flex-col justify-between rounded-pieza border border-linea bg-superficie p-5', i === flora.length - 1 && 'lg:col-span-2']} style={`--i:${i % 5}`}>
+          <span class="font-display text-sm font-extrabold text-naranja numero">{String(i + 1).padStart(2, '0')}</span>
+          <span class="mt-3 font-serif text-xl italic leading-tight text-tinta">{t}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 02 · PARTICIPANTES / 03 · CATEGORÍAS -->
+  <section class="envoltura grid gap-6 pt-16 sm:pt-20 lg:grid-cols-2">
+    <article id="participantes" class="pieza p-7 sm:p-9">
+      <p class="etiqueta">02 · Participantes</p>
+      <h2 class="titular-m mt-4">Todo público, mayor de 18 años</h2>
+      <p class="prosa mt-4">Abierta a todo público mexicano o extranjero residente en México, mayor de 18 años. <strong>La obra participante deberá ser estrictamente inédita.</strong></p>
+    </article>
+    <article id="categorias" class="pieza p-7 sm:p-9">
+      <p class="etiqueta">03 · Categorías y extensión</p>
+      <h2 class="titular-m mt-4">Narrativa y poesía</h2>
+      <ul class="mt-4 grid gap-2 text-lg text-grafito">
+        <li><strong class="text-tinta">Narrativa:</strong> Cuento o ensayo creativo. Máximo 2,000 palabras.</li>
+        <li><strong class="text-tinta">Poesía:</strong> Verso o prosa poética. Máximo equivalente a 5 cuartillas.</li>
+      </ul>
+      <p class="mt-4 text-lg text-grafito"><em>Formato:</em> Arial 12, interlineado 1.5, margen estándar. <strong class="text-tinta">Importante:</strong> Redacción y ortografía impecables.</p>
+    </article>
+  </section>
+
+  <!-- 04 · ENVÍO Y PLICAS -->
+  <section id="envio" class="mt-16 bg-hundido py-16 sm:mt-20 sm:py-24">
+    <div class="envoltura grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+      <div>
+        <p class="etiqueta">04 · Envío y plicas</p>
+        <h2 class="titular-l mt-4">Cómo enviar tu obra</h2>
+        <p class="prosa mt-5">Enviar a <a href={`mailto:${correo}`}>{correo}</a> indicando en el asunto:</p>
+        <div data-conv data-abre={c.abre} data-cierra={c.cierra} class="mt-6">
+          <p data-fase="antes" {...fuera('antes')} class="mb-3 rounded-pieza border border-naranja/40 bg-naranja/10 p-4 font-semibold text-naranja-tinta dark:text-naranja">La recepción de textos abrirá en Nochebuena, el {c.abreLargo}.</p>
+          <div data-fase="antes abierta" {...fuera('antes abierta')} class="grid gap-3">
+            {asuntos.map(([g, a]) => (
+              <a href={mailto(a)} class="group flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-pieza border border-linea bg-superficie p-5 transition hover:border-naranja hover:shadow-suave">
+                <span class="min-w-0">
+                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-tenue">{g} · asunto exacto</span>
+                  <span class="mt-1 block font-display text-lg font-extrabold text-tinta [overflow-wrap:anywhere]">{a}</span>
+                </span>
+                <span class="boton-primario pointer-events-none shrink-0 !min-h-[42px] !px-4 !text-xs">Escribir correo</span>
+              </a>
+            ))}
+          </div>
+          <p data-fase="cerrada" {...fuera('cerrada')} class="rounded-pieza border border-linea bg-superficie p-5 font-display font-bold">La recepción de textos cerró el {c.cierraLargo}.</p>
+        </div>
+        <p class="prosa mt-6">Adjuntar dos archivos PDF para garantizar imparcialidad:</p>
+        <ol class="mt-4 grid gap-3 text-lg text-grafito">
+          <li class="pieza p-5"><strong class="text-tinta">1. Archivo Obra:</strong> Firmado solo con seudónimo. Ej.: <em>LaCeiba_Sagrada.pdf</em>.</li>
+          <li class="pieza p-5"><strong class="text-tinta">2. Archivo Plica:</strong> Nombre real, seudónimo, teléfono, INE, semblanza (<strong class="text-tinta">máx. 6 líneas</strong>) y <strong class="text-tinta">foto de alta resolución</strong> (frente o medio cuerpo, fondo blanco, formato PNG). Ej.: <em>Plica_Sagrada.pdf</em>.</li>
+        </ol>
+      </div>
+      <div class="pieza p-6 sm:p-8">
+        <p class="etiqueta">Lista de verificación</p>
+        <p class="mt-3 text-sm text-grafito">Marca cada punto antes de enviar. La lista no se guarda ni se envía: es solo para ti.</p>
+        <div class="mt-6 grid gap-7">
+          {lista.map((g) => (
+            <fieldset>
+              <legend class="font-display text-lg font-extrabold">{g.grupo}{g.ejemplo && <span class="block font-sans text-sm font-normal italic text-tenue sm:ml-2 sm:inline">Ej.: {g.ejemplo}</span>}</legend>
+              <ul class="mt-3 grid gap-2">
+                {g.items.map((t) => (
+                  <li><label class="flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 text-[1.02rem] text-grafito transition hover:bg-hundido">
+                    <input type="checkbox" class="peer mt-1 h-5 w-5 shrink-0 accent-[#EF7B38]" />
+                    <span class="peer-checked:text-tenue peer-checked:line-through peer-checked:decoration-naranja" set:html={t} />
+                  </label></li>
+                ))}
+              </ul>
+            </fieldset>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · FECHAS CLAVE / 06 · SELECCIÓN Y CUOTA -->
+  <section id="fechas" class="envoltura pt-16 sm:pt-24">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+      <div>
+        <p class="etiqueta">05 · Fechas clave</p>
+        <h2 class="titular-l mt-4">Del 24 de diciembre al 31 de marzo</h2>
+        <p class="prosa mt-5">La recepción de textos abrirá en Nochebuena, el <strong>jueves 24 de diciembre de 2026</strong>, y el cierre definitivo será el <strong>miércoles 31 de marzo de 2027 a las 23:59 h</strong> (hora del centro de México).</p>
+        <div id="seleccion" class="mt-8 scroll-mt-28 rounded-pieza border border-linea bg-superficie p-7">
+          <p class="etiqueta">06 · Selección y cuota</p>
+          <p class="prosa mt-4">El Comité Editorial seleccionará los mejores textos. <strong>Únicamente quienes sean aceptados</strong> recibirán un correo electrónico de confirmación con el monto a cubrir para la edición.</p>
+          <p class="prosa mt-4">Tras ser notificados, los autores seleccionados tendrán hasta el <strong>jueves 15 de abril de 2027</strong> para enviar al mismo correo su comprobante de pago; este paso es indispensable para integrar la antología.</p>
+        </div>
+      </div>
+      <ol class="grid content-start gap-3">
+        {fechas.map((e, i) => (
+          <li class="pieza aparece grid grid-cols-[5.5rem_1fr] items-center gap-5 p-5 sm:grid-cols-[6.5rem_1fr]" style={`--i:${i}`}>
+            <div class="text-center"><span class:list={['block font-display font-extrabold leading-none text-naranja numero', /^\d+$/.test(e.dia) ? 'text-4xl' : 'text-2xl']}>{e.dia}</span><span class="text-xs font-semibold uppercase tracking-[0.12em] text-tenue">{e.mes}</span></div>
+            <div class="min-w-0"><p class="font-display text-lg font-bold leading-tight">{e.titulo}</p><p class="mt-1 text-grafito">{e.detalle}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 · PREMIACIÓN Y LEGALIDAD -->
+  <section id="premiacion" class="envoltura pt-16 sm:pt-24">
+    <div class="pieza grid gap-6 p-7 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-12">
+      <div>
+        <p class="etiqueta">07 · Premiación y legalidad</p>
+        <h2 class="titular-m mt-4">Lo que reciben los autores seleccionados</h2>
+      </div>
+      <div>
+        <ul class="grid gap-3">
+          <li class="flex items-start gap-3 text-lg"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-naranja" aria-hidden="true"></span><span><strong>Un ejemplar físico</strong> de la antología impresa.</span></li>
+          <li class="flex items-start gap-3 text-lg"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-naranja" aria-hidden="true"></span><span><strong>Constancia de participación</strong> emitida por LVT, A.C.</span></li>
+        </ul>
+        <p class="prosa mt-5">Al participar, el autor autoriza la publicación de su obra en esta primera edición. Los derechos intelectuales pertenecen siempre al autor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCARGAS Y COMPARTIR -->
+  <section id="descargas" class="envoltura pt-16 sm:pt-24">
+    <div class="grid gap-10 rounded-[1.75rem] border border-linea bg-hundido p-7 sm:p-10 lg:grid-cols-[18rem_1fr] lg:items-center lg:gap-14 lg:p-14">
+      <a href={c.cartel} target="_blank" rel="noopener" class="mx-auto block w-56 sm:w-64 lg:w-full" aria-label="Ver la imagen completa de la convocatoria">
+        <img src={c.cartelWeb} alt="Cartel de la convocatoria «PLANTAE LITERARIA» con sus bases completas" width="800" height="1035" loading="lazy" class="w-full rounded-lg border border-linea shadow-alta" />
+      </a>
+      <div>
+        <p class="etiqueta">Descargas</p>
+        <h2 class="titular-l mt-4">Llévate las bases y compártelas</h2>
+        <p class="mt-4 max-w-xl text-lg text-grafito">El PDF trae las bases completas; la imagen está lista para compartir en redes y por WhatsApp.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={c.pdf} download class="boton-primario">Bases completas · PDF (3.4 MB)</a>
+          <a href={c.cartel} download class="boton-contorno">Imagen para compartir (JPG)</a>
+        </div>
+        <p class="mt-9 text-xs font-semibold uppercase tracking-[0.14em] text-tenue">Comparte la convocatoria</p>
+        <div class="mt-3"><CompartirConvocatoria url={c.url} texto={textoCompartir} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="envoltura pt-16 sm:pt-20">
+    <div class="grid gap-8 border-t border-linea pt-10 md:grid-cols-[1.3fr_1fr] md:items-center">
+      <div>
+        <p class="font-serif text-2xl italic text-grafito">«Donde nacen las palabras que aún no se han escrito»</p>
+        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.12em] text-tenue">Mesa Directiva · Letras y Voces de Tabasco, A.C.</p>
+      </div>
+      <a href={otra.url} class="pieza-viva group flex items-center gap-4 p-4">
+        <img src={otra.tarjeta} alt="" width="800" height="420" loading="lazy" class="h-16 w-28 shrink-0 rounded-lg object-cover" />
+        <span class="min-w-0"><span class="block text-xs font-semibold uppercase tracking-[0.12em] text-tenue">Otra convocatoria</span><span class="block font-display font-bold group-hover:text-naranja-tinta">{otra.titulo} →</span></span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .esquina-flor { -webkit-mask-image: radial-gradient(circle at 0 0, #000 45%, transparent 72%); mask-image: radial-gradient(circle at 0 0, #000 45%, transparent 72%); }
+</style>

@@ -1,0 +1,43 @@
+---
+// Índice de convocatorias propias de LVT.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Portada from '../../components/sitio/Portada.astro';
+import EstadoConvocatoria from '../../components/sitio/EstadoConvocatoria.astro';
+import { CONVOCATORIAS_LVT } from '../../data/convocatorias';
+---
+<BaseLayout
+  title="Convocatorias · Antologías 2027 · Letras y Voces de Tabasco"
+  description="Convocatorias de la Sociedad de Escritores Letras y Voces de Tabasco para publicar en sus antologías: «Mujeres incandescentes» (abierta del 15 de diciembre de 2026 al 31 de enero de 2027) y «Plantae Literaria» (del 24 de diciembre de 2026 al 31 de marzo de 2027)."
+  image={CONVOCATORIAS_LVT[0].og}
+>
+  <Portada etiqueta="Convocatorias" titulo="Publica con nosotros" entradilla="Las convocatorias de la Sociedad de Escritores «Letras y Voces de Tabasco», A.C. para integrar nuestras antologías. Consulta las bases completas, las fechas y cómo enviar tu obra." compacta />
+
+  <section class="envoltura py-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {CONVOCATORIAS_LVT.map((c, i) => (
+        <article class="aparece pieza flex flex-col overflow-hidden" style={`--i:${i}`}>
+          <a href={c.url} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
+            <img src={c.tarjeta} alt="" width="800" height="420" loading={i === 0 ? 'eager' : 'lazy'} class="aspect-[40/21] w-full object-cover transition duration-700 ease-suave hover:scale-[1.03]" />
+          </a>
+          <div class="flex flex-1 flex-col p-6 sm:p-8">
+            <EstadoConvocatoria c={c} />
+            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-tenue">{c.tipo}</p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold leading-tight sm:text-[2.4rem]"><a href={c.url} class="hover:text-naranja-tinta">{c.titulo}</a></h2>
+            <p class="mt-1 font-display text-sm font-bold uppercase tracking-[0.08em] text-naranja-tinta dark:text-naranja">{c.subtitulo}</p>
+            <p class="mt-4 font-serif text-xl italic leading-snug text-grafito">«{c.lema}»</p>
+            <p class="mt-4 text-grafito">{c.resumen}</p>
+            <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-linea py-5">
+              <div><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-tenue">Apertura</dt><dd class="mt-1 font-display text-lg font-bold">{c.abreCorto}</dd></div>
+              <div><dt class="text-xs font-semibold uppercase tracking-[0.14em] text-tenue">Cierre</dt><dd class="mt-1 font-display text-lg font-bold">{c.cierraCorto}</dd></div>
+            </dl>
+            <div class="mt-auto flex flex-wrap gap-3 pt-6">
+              <a href={c.url} class="boton-primario">Ver bases y cómo participar</a>
+              <a href={c.pdf} download class="boton-contorno">Bases en PDF</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="mt-10 text-grafito">¿Buscas otros certámenes o quieres ser socio? Consulta <a href="/descargas#concursos" class="enlace">concursos literarios</a> y <a href="/descargas#socios" class="enlace">cómo ser socio</a>.</p>
+  </section>
+</BaseLayout>

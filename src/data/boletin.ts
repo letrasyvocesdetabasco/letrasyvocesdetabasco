@@ -88,7 +88,7 @@ export const NUMEROS_BOLETIN: NumeroBoletin[] = [
     pista: 'girondo-espantapajaros',
     participa: [
       { titulo: 'Ven al taller', texto: 'Sábados de 11:00 a 13:00 h en la Librería Universitaria UJAT. Es gratuito y no necesitas inscribirte: trae tu libreta.', enlace: '/taller-literario', textoEnlace: 'Ver el calendario' },
-      { titulo: 'Plantae Literaria', texto: 'Nuestra próxima antología rendirá homenaje a la flora del sureste. Escríbenos y te avisamos cuando abra la convocatoria.', enlace: '/descargas#antologias', textoEnlace: 'Más información' },
+      { titulo: 'Plantae Literaria', texto: 'Nuestra próxima antología, dedicada a la Flora de México, abre su convocatoria el jueves 24 de diciembre de 2026, en Nochebuena. Recibiremos poesía y narrativa inéditas hasta el 31 de marzo de 2027.', enlace: '/convocatorias/plantae-literaria/', textoEnlace: 'Ver las bases' },
     ],
     gracias: 'La Gran Rifa Cultural concluyó el 16 de octubre. Gracias a todas las personas que compraron un boleto: su aportación sostiene el taller gratuito y la impresión de nuestros libros.',
   },

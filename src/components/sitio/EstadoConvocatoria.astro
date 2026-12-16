@@ -1,0 +1,21 @@
+---
+// Insignia de estado de una convocatoria LVT: «Abre el …» → «Convocatoria abierta» → «Convocatoria cerrada».
+// La fase se calcula al compilar y el navegador la corrige sola con la hora del centro de México.
+import { faseConvocatoria, type ConvocatoriaLVT } from '../../data/convocatorias';
+interface Props { c: ConvocatoriaLVT; tono?: 'sitio' | 'oscuro' | 'crema'; clase?: string; }
+const { c, tono = 'sitio', clase = '' } = Astro.props;
+const f = faseConvocatoria(c);
+const fuera = (x: string) => (x.split(' ').includes(f) ? {} : { 'data-fuera': '' });
+const base = 'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em]';
+const colores = {
+  sitio: { abierta: 'border-naranja/40 bg-naranja/10 text-naranja-tinta dark:text-naranja', otra: 'border-linea bg-superficie text-grafito' },
+  oscuro: { abierta: 'border-naranja/50 bg-naranja/15 text-[#F6A06C]', otra: 'border-white/20 bg-white/5 text-white/80' },
+  crema: { abierta: 'border-[#EF7B38]/50 bg-[#EF7B38]/10 text-[#B8521A]', otra: 'border-[#222222]/15 bg-white text-[#555555]' },
+}[tono];
+---
+<span data-conv data-abre={c.abre} data-cierra={c.cierra} class={clase}>
+  <span data-fase="antes" {...fuera('antes')} class:list={[base, colores.otra]}>Abre el {c.abreLargo}</span>
+  <span data-fase="abierta" {...fuera('abierta')} class:list={[base, colores.abierta]}><span class="pulso h-2 w-2 shrink-0 rounded-full bg-naranja" aria-hidden="true"></span>Convocatoria abierta</span>
+  <span data-fase="cerrada" {...fuera('cerrada')} class:list={[base, colores.otra]}>Convocatoria cerrada</span>
+</span>
+<script>import '../../lib/convocatoria-reloj';</script>

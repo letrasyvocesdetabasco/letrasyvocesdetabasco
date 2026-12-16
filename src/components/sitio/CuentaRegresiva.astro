@@ -1,0 +1,30 @@
+---
+// Cuenta regresiva de una convocatoria LVT: a la apertura mientras no abre; al cierre mientras está abierta.
+import { faseConvocatoria, type ConvocatoriaLVT } from '../../data/convocatorias';
+interface Props { c: ConvocatoriaLVT; tono?: 'oscuro' | 'crema'; clase?: string; }
+const { c, tono = 'oscuro', clase = '' } = Astro.props;
+const f = faseConvocatoria(c);
+const fuera = (x: string) => (x.split(' ').includes(f) ? {} : { 'data-fuera': '' });
+const meta = f === 'antes' ? Date.parse(c.abre) : Date.parse(c.cierra);
+const r = Math.max(0, meta - Date.now());
+const n = { d: Math.floor(r / 864e5), h: Math.floor(r / 36e5) % 24, m: Math.floor(r / 6e4) % 60, s: Math.floor(r / 1e3) % 60 };
+const o = tono === 'oscuro';
+const caja = o ? 'border-white/10 bg-white/[0.06]' : 'border-[#222222]/10 bg-white';
+const cifra = o ? 'text-white' : 'text-[#222222]';
+const tenue = o ? 'text-white/60' : 'text-[#555555]';
+const unidades: [keyof typeof n, string][] = [['d', 'días'], ['h', 'horas'], ['m', 'minutos'], ['s', 'segundos']];
+---
+<div data-conv data-abre={c.abre} data-cierra={c.cierra} class:list={['rounded-[1.25rem] border p-5 sm:p-6', o ? 'border-white/10 bg-white/[0.04]' : 'border-[#222222]/10 bg-white/70', clase]} role="timer" aria-live="off">
+  <p data-fase="antes" {...fuera('antes')} class:list={['text-xs font-semibold uppercase tracking-[0.14em]', tenue]}>Faltan para la apertura · {c.abreLargo}</p>
+  <p data-fase="abierta" {...fuera('abierta')} class:list={['text-xs font-semibold uppercase tracking-[0.14em]', tenue]}>Quedan para el cierre · {c.cierraLargo}</p>
+  <div data-fase="antes abierta" {...fuera('antes abierta')} class="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+    {unidades.map(([k, t]) => (
+      <div class:list={['rounded-xl border px-1 py-3 text-center', caja]}>
+        <span data-n={k} class:list={['block font-display text-3xl font-extrabold leading-none numero sm:text-[2.5rem]', k === 'd' ? (o ? 'text-[#F28C50]' : 'text-[#B8521A]') : cifra]}>{k === 'd' ? n[k] : String(n[k]).padStart(2, '0')}</span>
+        <span class:list={['mt-1.5 block text-[0.6rem] font-semibold uppercase tracking-[0.02em] sm:text-[0.7rem] sm:tracking-[0.1em]', tenue]}>{t}</span>
+      </div>
+    ))}
+  </div>
+  <p data-fase="cerrada" {...fuera('cerrada')} class:list={['font-display text-lg font-bold', cifra]}>La recepción de obras cerró el {c.cierraLargo}.</p>
+</div>
+<script>import '../../lib/convocatoria-reloj';</script>

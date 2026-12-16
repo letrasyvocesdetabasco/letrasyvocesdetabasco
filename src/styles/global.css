@@ -94,6 +94,8 @@
 
   /* Lo que anuncia una fecha se oculta solo cuando esa fecha ya pasó (atributo data-vence) */
   [data-vencido] { display: none !important; }
+  /* Fases de una convocatoria (antes / abierta / cerrada): lo que no toca se oculta (src/lib/convocatoria-reloj.ts) */
+  [data-fuera] { display: none !important; }
 
   /* Escenario 2.5D parallax (nano-banana-parallax) */
   .escena-parallax { position: relative; overflow: hidden; background: rgb(var(--fondo)); }

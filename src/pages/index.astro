@@ -16,6 +16,8 @@ import { VIDEOS_LVT, VIDEOS_RECOMENDADOS, CANAL_YOUTUBE } from '../data/videos';
 import { ANIMALIA, TEXTOS_ANIMALIA, AUTORES_ANIMALIA } from '../data/animalia';
 import LeerEnLinea from '../components/sitio/LeerEnLinea.astro';
 import { MESA_DIRECTIVA, cargo } from '../lib/personas';
+import { CONVOCATORIAS_LVT } from '../data/convocatorias';
+import EstadoConvocatoria from '../components/sitio/EstadoConvocatoria.astro';
 
 const P = ANIMALIA.presentacion;
 // En la portada van primero los tabasqueños que sí tienen retrato; los que no, siguen en el directorio completo.
@@ -56,6 +58,33 @@ const areas = [
   <div class="marquesina border-b border-linea bg-superficie py-3.5 font-serif text-lg italic text-grafito" aria-hidden="true">
     {[0, 1].map(() => <div>{ESCRITORES.map((e) => <span>{e.nombreCorto} <span class="mx-3 not-italic text-naranja">·</span></span>)}</div>)}
   </div>
+
+  <!-- CONVOCATORIAS ABIERTAS (MUJERES INCANDESCENTES · PLANTAE LITERARIA) -->
+  <section class="envoltura pt-12 sm:pt-16" aria-labelledby="titulo-convocatorias">
+    <div class="relative overflow-hidden rounded-[1.75rem] bg-carbon p-6 text-white sm:p-10 lg:p-12">
+      <div class="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="etiqueta etiqueta-clara">Publica en nuestras antologías</p>
+          <h2 id="titulo-convocatorias" class="titular-l mt-3">Convocatorias abiertas</h2>
+        </div>
+        <a href="/convocatorias/" class="boton-claro">Ver todas las convocatorias</a>
+      </div>
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        {CONVOCATORIAS_LVT.map((c) => (
+          <a href={c.url} class="group grid overflow-hidden rounded-pieza border border-white/10 bg-white/[0.04] transition duration-500 ease-suave hover:border-naranja/60 sm:grid-cols-[13rem_1fr]">
+            <span class="block overflow-hidden"><img src={c.tarjeta} alt="" width="800" height="420" loading="lazy" class="aspect-[40/21] h-full w-full object-cover transition duration-700 ease-suave group-hover:scale-[1.04]" /></span>
+            <span class="flex flex-col p-5 sm:p-6">
+              <EstadoConvocatoria c={c} tono="oscuro" />
+              <span class="mt-4 font-display text-2xl font-extrabold leading-tight">{c.titulo}</span>
+              <span class="mt-1 text-sm text-white/70">{c.subtitulo}</span>
+              <span class="mt-3 text-sm text-white/80"><span class="text-white/55">Recepción:</span> {c.abreCorto} al {c.cierraCorto}</span>
+              <span class="mt-4 inline-flex items-center gap-2 font-display text-sm font-bold text-[#F28C50]">Bases y cómo participar <span class="transition group-hover:translate-x-1">→</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- PRESENTACIÓN Y LECTURA EN LÍNEA DE «ANIMALIA LITERARIA» (UNA SOLA PIEZA) -->
   <section class="envoltura pt-12 sm:pt-16">

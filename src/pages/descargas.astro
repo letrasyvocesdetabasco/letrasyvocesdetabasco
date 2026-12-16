@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONCURSOS_EXTERNOS_DESTACADOS as CONCURSOS, RECURSOS_ESCRITORES as RECURSOS } from '../data/convocatorias';
+import { CONCURSOS_EXTERNOS_DESTACADOS as CONCURSOS, RECURSOS_ESCRITORES as RECURSOS, convocatoria } from '../data/convocatorias';
+import EstadoConvocatoria from '../components/sitio/EstadoConvocatoria.astro';
 import { ALBUMES_EVENTOS as ALBUMES } from '../data/galeria';
 import { CONTACTO, wa } from '../lib/sitio';
 const web = (src: string) => src.startsWith('/assets/galeria/') ? src.replace(/^\/assets\/galeria\/(?:eventos\/)?(.+)\.jpg$/, '/assets/galeria/web/$1.webp') : src;
+const MI = convocatoria('mujeres-incandescentes');
+const PL = convocatoria('plantae-literaria');
 const pasos = [
   ['Envía tu solicitud', 'Semblanza, carta de motivos y una muestra de obra (poesía, cuento, ensayo o novela), por correo o en el taller.'],
   ['Dictamen colegiado', 'El comité editorial y la mesa directiva revisan el material en sesión ordinaria.'],
@@ -49,21 +52,28 @@ const pasos = [
       <p class="etiqueta">Antologías</p>
       <h2 class="titular-l mt-4">En qué estamos trabajando</h2>
       <div class="mt-10 grid gap-5 md:grid-cols-2">
-        <article class="pieza grid gap-6 overflow-hidden sm:grid-cols-[9rem_1fr]">
+        <article class="pieza grid gap-6 overflow-hidden sm:grid-cols-[9rem_1fr] md:col-span-2">
           <img src="/assets/portadas/web/animalia_literaria_portada_oficial.webp" alt="Portada de Animalia Literaria" loading="lazy" class="h-full w-full object-cover" />
           <div class="p-6 sm:pl-0">
-            <span class="chip chip-naranja">Presentación · 11 dic, 5:00 p. m.</span>
+            <span class="chip chip-naranja">Presentado el 11 de diciembre de 2026</span>
             <h3 class="mt-3 font-display text-xl font-bold">Animalia Literaria (2026)</h3>
-            <p class="mt-2 text-grafito">Diecinueve textos de narrativa y lírica de dieciséis autores sobre la fauna mítica, endémica y cotidiana. Presentación el viernes 11 de diciembre a las 5:00 p. m. en la Librería Universitaria UJAT (entrada libre). Lectura disponible en pantalla, sin descarga.</p>
-            <div class="mt-4 flex flex-wrap gap-4 text-sm"><a href="/publicaciones/animalia-literaria/leer" class="enlace">Leer en línea</a><a href="/publicaciones/animalia-literaria" class="enlace">Ver ficha y programa</a></div>
+            <p class="mt-2 text-grafito">Diecinueve textos de narrativa y lírica de dieciséis autores sobre la fauna mítica, endémica y cotidiana. Presentado el 11 de diciembre de 2026 en la Librería Universitaria UJAT. Lectura disponible en pantalla, sin descarga.</p>
+            <div class="mt-4 flex flex-wrap gap-4 text-sm"><a href="/publicaciones/animalia-literaria/leer" class="enlace">Leer en línea</a><a href="/publicaciones/animalia-literaria#presentacion" class="enlace">Ver ficha y crónica de la presentación</a></div>
           </div>
         </article>
-        <article class="pieza p-6">
-          <span class="chip">Próxima convocatoria</span>
-          <h3 class="mt-3 font-display text-xl font-bold">Plantae Literaria</h3>
-          <p class="mt-2 text-grafito">Homenaje en poesía y narrativa a la flora del sureste: ceibas, manglares, cacao y selva tabasqueña.</p>
-          <a href={wa('Hola, quiero que me avisen cuando abra la convocatoria de Plantae Literaria.')} target="_blank" rel="noopener" class="enlace mt-4 inline-block text-sm">Avísenme cuando abra</a>
-        </article>
+        {[MI, PL].map((c) => (
+          <article class="pieza flex flex-col overflow-hidden">
+            <a href={c.url} tabindex="-1" aria-hidden="true"><img src={c.tarjeta} alt="" width="800" height="420" loading="lazy" class="aspect-[40/21] w-full object-cover" /></a>
+            <div class="flex flex-1 flex-col p-6">
+              <EstadoConvocatoria c={c} />
+              <h3 class="mt-4 font-display text-xl font-bold"><a href={c.url} class="hover:text-naranja-tinta">{c.titulo}</a></h3>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-tenue">{c.tipo}</p>
+              <p class="mt-2 text-grafito">{c.resumen}</p>
+              <p class="mt-3 text-sm text-grafito"><strong class="text-tinta">Recepción:</strong> del {c.abreLargo} al {c.cierraLargo}.</p>
+              <div class="mt-auto flex flex-wrap gap-4 pt-4 text-sm"><a href={c.url} class="enlace">Ver bases y cómo participar</a><a href={c.pdf} download class="enlace">Bases en PDF</a></div>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>

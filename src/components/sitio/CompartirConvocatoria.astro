@@ -1,0 +1,36 @@
+---
+// Botones para compartir una convocatoria: WhatsApp (texto + enlace), Facebook y copiar el enlace.
+import { SITIO } from '../../lib/sitio';
+interface Props { url: string; texto: string; tono?: 'sitio' | 'oscuro'; }
+const { url, texto, tono = 'sitio' } = Astro.props;
+const abs = new URL(url, SITIO).href;
+const whats = `https://wa.me/?text=${encodeURIComponent(`${texto}\n${abs}`)}`;
+const face = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(abs)}`;
+const boton = tono === 'oscuro' ? 'boton-claro' : 'boton-contorno';
+---
+<div class="flex flex-wrap gap-3">
+  <a href={whats} target="_blank" rel="noopener" class="boton-primario">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
+    Compartir por WhatsApp
+  </a>
+  <a href={face} target="_blank" rel="noopener" class={boton}>
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3Z"/></svg>
+    Compartir en Facebook
+  </a>
+  <button type="button" class={boton} data-copiar={abs}>
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+    <span>Copiar enlace</span>
+  </button>
+</div>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]:not([data-listo])').forEach((b) => {
+      b.dataset.listo = '1';
+      b.addEventListener('click', async () => {
+        const t = b.querySelector('span')!;
+        try { await navigator.clipboard.writeText(b.dataset.copiar!); t.textContent = 'Enlace copiado'; } catch { t.textContent = b.dataset.copiar!; }
+        setTimeout(() => { t.textContent = 'Copiar enlace'; }, 2500);
+      });
+    });
+  });
+</script>
