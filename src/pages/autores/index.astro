@@ -13,8 +13,8 @@ const historicos = A.filter((a) => a.categoria === 'Expresidentes & Fundadores H
 const cuenta = (a: Autor) => { const t = textosDe(a.id).length, p = a.publicaciones?.length ?? 0; return t ? `Leer ${t} ${t === 1 ? 'texto' : 'textos'}` : p ? `${p} ${p === 1 ? 'publicación' : 'publicaciones'}` : 'Ver perfil'; };
 const conTextos = new Set(TEXTOS.map((t) => t.autor)).size;
 ---
-<BaseLayout title="Autores · Letras y Voces de Tabasco" description={`Perfiles de los socios de la Sociedad de Escritores Letras y Voces de Tabasco, con ${TEXTOS.length} cuentos, poemas y relatos para leer en línea, y la memoria de sus fundadores.`}>
-  <Portada etiqueta="Autores" titulo="Quienes escriben con nosotros" entradilla={`Cada integrante de la Sociedad tiene aquí su espacio. Entra a un perfil para conocer su obra: hay ${TEXTOS.length} cuentos, poemas y relatos de ${conTextos} autores para leer completos.`} />
+<BaseLayout title="Autores · Letras y Voces de Tabasco" description={`Perfiles de los socios de la Sociedad de Escritores Letras y Voces de Tabasco, con ${TEXTOS.length} cuentos, poemas y otros textos para leer en línea, y la memoria de sus fundadores.`}>
+  <Portada etiqueta="Autores" titulo="Quienes escriben con nosotros" entradilla={`Cada integrante de la Sociedad tiene aquí su espacio. Entra a un perfil para conocer su obra: hay ${TEXTOS.length} cuentos, poemas y otros textos de ${conTextos} autores para leer en línea.`} />
 
   <section class="envoltura pb-14 sm:pb-20" aria-labelledby="t-mesa">
     <h2 id="t-mesa" class="titular-m border-b border-linea pb-4">Mesa directiva 2026–2029</h2>

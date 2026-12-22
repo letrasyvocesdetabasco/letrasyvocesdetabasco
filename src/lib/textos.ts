@@ -7,6 +7,8 @@ export interface Texto {
   forma: 'prosa' | 'verso'; libro?: string; editorial?: string; anio?: string; paginas?: string; isbn?: string;
   /** Página del lector en línea de «Animalia Literaria». */
   leer?: number;
+  /** Epígrafe: « / » separa versos. */
+  epigrafe?: string; epigrafe_de?: string;
   dedicatoria?: string; fuente?: string; cuerpo: string; palabras: number; minutos: number; inicio: string;
 }
 
