@@ -140,18 +140,6 @@ export const PADRON_AUTORES: Autor[] = [
       },
     ],
   },
-  {
-    id: 'paulina-pineda',
-    nombre: 'Paulina Pineda',
-    rolGremial: 'Socia Activa LVT · Escritora y Promotora Cultural',
-    esMesaDirectiva: false,
-    categoria: 'Socios Activos & Colaboradores',
-    generoPrincipal: 'Poesía',
-    semblanza: 'Escritora y colaboradora activa de la Sociedad de Escritores Letras y Voces de Tabasco, A.C., participante en recitales poéticos, talleres y proyectos colectivos del gremio.',
-    obraRepresentativa: '«Voces del Agua»',
-    antologiasParticipadas: ['Antologías y Muestras LVT'],
-    destacado: true
-  },
 
   // -------------------------------------------------------------------------
   // Socios admitidos en 2026 (acuerdo 042/2026 de la Mesa Directiva, 28 de noviembre de 2026).
