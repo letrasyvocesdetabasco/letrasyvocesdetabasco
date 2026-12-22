@@ -15,9 +15,13 @@ export function personaPorNombre(nombre: string): Autor | undefined {
 export const iniciales = (n: string) => n.replace(/\(.*?\)|†/g, '').split(' ').filter((w) => w.length > 2 && !/^(de|la|del|los|las)$/i.test(w)).slice(0, 2).map((p) => p[0]).join('');
 
 export const MESA_DIRECTIVA = PADRON_AUTORES.filter((a) => a.esMesaDirectiva);
+/** Quienes integran hoy la Sociedad: tienen página personal en /autores/<id>. */
+export const SOCIOS = PADRON_AUTORES.filter((a) => a.categoria !== 'Expresidentes & Fundadores Históricos');
+export const tienePerfil = (a: Autor) => SOCIOS.includes(a);
+export const urlPersona = (a: Autor) => (tienePerfil(a) ? `/autores/${a.id}` : `/autores#${a.id}`);
 export const CON_FOTO = PADRON_AUTORES.filter((a) => a.foto);
-/** Cargo corto (antes del primer «·») */
-export const cargo = (a: Autor) => a.rolGremial.split('·')[0].trim();
+/** Cargo corto (antes del primer «·»), sin las siglas */
+export const cargo = (a: Autor) => a.rolGremial.split('·')[0].replace(/ LVT.*$/, '').trim();
 /** Nombre de pila y primer apellido: «María de los Ángeles Cervantes Rosas» → «María Cervantes». */
 export function nombreBreve(n: string) {
   const w = n.replace(/\(.*?\)|†/g, '').split(' ').filter((x) => x && !/^(de|la|del|los|las|y)$/i.test(x));

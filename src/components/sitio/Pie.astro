@@ -34,7 +34,7 @@ const enlaces = [...NAV, ...NAV_SECUNDARIA.filter((n) => n.href !== '/rifa' || R
     </div>
     <div>
       <p class="etiqueta etiqueta-clara">Explora</p>
-      <ul class="mt-5 grid gap-2.5 text-[0.95rem]">
+      <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[0.95rem] lg:grid-cols-1">
         {enlaces.map((n) => <li><a href={n.href} class="enlace-vivo text-white/75 transition hover:text-white">{n.texto}</a></li>)}
       </ul>
     </div>

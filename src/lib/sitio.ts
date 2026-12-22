@@ -25,9 +25,9 @@ export const NAV = [
 export const NAV_SECUNDARIA = [
   { href: '/boletin', texto: 'Boletín «Entre ríos»' },
   { href: '/glosario', texto: 'Glosario literario' },
-  { href: '/autores', texto: 'Padrón de autores' },
+  { href: '/autores', texto: 'Nuestros autores' },
   { href: '/convocatorias', texto: 'Convocatorias' },
-  { href: '/descargas', texto: 'Convocatorias y recursos' },
+  { href: '/descargas', texto: 'Recursos y descargas' },
   { href: '/rifa', texto: 'Rifa cultural 2026' },
   { href: '/contacto', texto: 'Contacto' },
   { href: '/buscar', texto: 'Buscar en el sitio' },

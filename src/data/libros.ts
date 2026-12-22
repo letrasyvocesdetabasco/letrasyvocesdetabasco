@@ -341,7 +341,7 @@ export const CATALOGO_EDITORIAL: Libro[] = [
   },
   {
     id: 'revista-letra-voz',
-    titulo: 'Revista Cultural "Letra Voz"',
+    titulo: 'Revista cultural «Letra Voz»',
     subtitulo: 'Órgano Periódico de Difusión Literaria',
     anio: 2026,
     genero: 'Revista',

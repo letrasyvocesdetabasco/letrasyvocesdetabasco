@@ -16,7 +16,7 @@ export type EntradaAgenda = { fecha: string; dia: string; mes: string; tipo: str
 
 export function ensamblar(n: NumeroBoletin) {
   const sesiones: EntradaAgenda[] = TALLER.calendario
-    .filter((s) => s.fecha >= n.desde && s.fecha <= n.hasta)
+    .filter((s) => s.fecha >= n.desde && s.fecha <= n.hasta && (!s.sesion || SESIONES.includes(s)))
     .map((s) => s.sesion
       ? { fecha: s.fecha, dia: String(Number(s.fecha.slice(8))), mes: MESC[Number(s.fecha.slice(5, 7)) - 1], tipo: `Taller · sesión ${s.sesion}`, titulo: s.titulo!, detalle: lecturasSesion(s).map((x) => x.autor).join(' · '), enlace: `/taller-literario#sesion-${s.sesion}` }
       : { fecha: s.fecha, dia: String(Number(s.fecha.slice(8))), mes: MESC[Number(s.fecha.slice(5, 7)) - 1], tipo: 'Sin taller', titulo: 'No hay sesión este sábado', detalle: `Sin sesión ${motivoReceso(s)}.` });

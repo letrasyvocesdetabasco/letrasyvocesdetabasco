@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BarraLectura from '../../../components/sitio/BarraLectura.astro';
+import { PADRON_AUTORES } from '../../../data/autores';
+import { ANIMALIA } from '../../../data/animalia';
+import { iniciales, cargo, urlPersona } from '../../../lib/personas';
+import { TEXTOS, textosDe, urlTexto, procedencia, aHtml } from '../../../lib/textos';
+import { SITIO } from '../../../lib/sitio';
+export function getStaticPaths() { return TEXTOS.map((t) => ({ params: { id: t.autor, texto: t.slug }, props: { t } })); }
+const { t } = Astro.props;
+const a = PADRON_AUTORES.find((x) => x.id === t.autor)!;
+const otros = textosDe(a.id).filter((x) => x.slug !== t.slug);
+const jsonLd = { '@context': 'https://schema.org', '@type': t.forma === 'verso' ? 'Poem' : 'ShortStory', name: t.titulo, author: { '@type': 'Person', name: a.nombre, url: new URL(urlPersona(a), SITIO).href }, inLanguage: 'es', isAccessibleForFree: true, copyrightHolder: { '@type': 'Person', name: a.nombre }, url: new URL(urlTexto(t), SITIO).href, wordCount: t.palabras, ...(t.libro && { isPartOf: t.libro }) };
+---
+<BaseLayout title={`${t.titulo} · ${a.nombre} · Letras y Voces de Tabasco`} description={`«${t.titulo}», ${t.genero.toLowerCase()} de ${a.nombre}. Texto completo para leer en línea en Letras y Voces de Tabasco.`} image={a.foto} tipo="article" jsonLd={jsonLd}>
+  <div id="progreso-lectura"></div>
+  <article class="lectura" data-genero={t.forma === 'verso' ? 'lirica' : 'narrativa'}>
+    <header class="envoltura pt-10 sm:pt-14">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-tenue" aria-label="Migas"><a href="/autores" class="hover:text-tinta">Autores</a><span>/</span><a href={urlPersona(a)} class="hover:text-tinta">{a.nombre}</a><span>/</span><span>{t.genero}</span></nav>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <a href={urlPersona(a)} class="etiqueta entra hover:text-tinta" style="--i:0">{a.nombre}</a>
+          <h1 class="entra mt-4 font-serif text-[2.6rem] font-medium italic leading-[1.05] sm:text-6xl" style="--i:1">{t.titulo}</h1>
+          {t.subtitulo && <p class="entra mt-2 font-serif text-2xl italic text-grafito" style="--i:1">{t.subtitulo}</p>}
+          <p class="entra mt-4 text-grafito" style="--i:2">{t.genero}{t.libro && ` · ${t.libro}, ${t.anio}`} · <span class="numero">{t.minutos} min</span> de lectura</p>
+        </div>
+        <a href={urlPersona(a)} class="entra group flex items-center gap-4 rounded-pieza border border-linea p-3 pr-5 transition hover:border-naranja" style="--i:2">
+          {a.foto ? <img src={a.foto} alt={`Retrato de ${a.nombre}`} class="retrato h-16 w-14 rounded-xl object-cover object-top" /> : <span class="grid h-16 w-14 place-items-center rounded-xl bg-carbon font-display font-bold text-white" aria-hidden="true">{iniciales(a.nombre)}</span>}
+          <span><span class="block text-xs text-tenue">{cargo(a)}</span><span class="block font-display font-bold leading-tight">{a.nombre}</span><span class="mt-0.5 block text-xs font-semibold text-naranja-tinta">Ver su perfil →</span></span>
+        </a>
+      </div>
+    </header>
+
+    <BarraLectura />
+
+    <div class="envoltura mt-12">
+      {t.dedicatoria && <p class="mx-auto mb-8 max-w-[62ch] text-right font-serif text-xl italic text-grafito">{t.dedicatoria}</p>}
+      <div class:list={['texto-lectura mx-auto max-w-[62ch]', t.forma === 'verso' ? 'poema' : 'prosa-larga']} data-texto set:html={aHtml(t)} />
+      <footer class="mx-auto mt-14 max-w-[62ch] border-t border-linea pt-6 text-sm text-grafito">
+        <p><span class="font-semibold text-tinta">Procedencia:</span> {procedencia(t)}</p>
+        <p class="mt-2">Los derechos de esta obra pertenecen a {a.nombre}. Se publica aquí solo para leerse en línea.</p>
+        <p class="mt-6 flex flex-wrap gap-3">
+          {t.leer && <a href={`${ANIMALIA.lector}?p=${t.leer}`} class="boton-primario">Verlo en el libro ilustrado</a>}
+          <a href={urlPersona(a)} class="boton-contorno">Volver a su perfil</a>
+        </p>
+      </footer>
+    </div>
+
+    {otros.length > 0 && (
+      <section class="envoltura mt-20" aria-labelledby="t-mas">
+        <h2 id="t-mas" class="etiqueta">Más textos de {a.nombre}</h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {otros.map((m) => <li><a href={urlTexto(m)} class="pieza-viva block h-full p-5"><span class="text-xs text-tenue">{m.genero} · {m.minutos} min</span><span class="mt-1 block font-serif text-lg font-semibold italic leading-tight">{m.titulo}</span></a></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

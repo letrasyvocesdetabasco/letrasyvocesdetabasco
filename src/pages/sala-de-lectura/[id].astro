@@ -4,6 +4,7 @@ import { LECTURAS, lecturaPorId, palabras } from '../../lib/lecturas';
 import { porId } from '../../lib/escritores';
 import { PISTAS, aPistaJSON } from '../../lib/voces';
 import { SITIO } from '../../lib/sitio';
+import BarraLectura from '../../components/sitio/BarraLectura.astro';
 export async function getStaticPaths() { return LECTURAS.map((l) => ({ params: { id: l.id } })); }
 const l = lecturaPorId(Astro.params.id!)!;
 const a = porId(l.autorId);
@@ -36,20 +37,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': esVerso ? 'Poem' : '
       </div>
     </header>
 
-    <!-- Controles de lectura -->
-    <div class="envoltura sticky top-[4.5rem] z-30 mt-10" data-controles>
-      <div class="flex flex-wrap items-center gap-2 rounded-full border border-linea bg-fondo/85 px-3 py-2 shadow-suave backdrop-blur-xl">
-        <span class="hidden px-2 text-xs font-semibold uppercase tracking-[0.12em] text-tenue sm:inline">Lectura</span>
-        <button type="button" class="chip" data-tamano="-" aria-label="Reducir letra">A−</button>
-        <button type="button" class="chip" data-tamano="+" aria-label="Aumentar letra">A+</button>
-        <button type="button" class="chip" data-fuente aria-pressed="false" title="Cambiar entre serif y sans">Aa</button>
-        <button type="button" class="chip" data-interlineado aria-label="Interlineado">↕</button>
-        <span class="flex-1"></span>
-        {pista && <button type="button" class="chip chip-naranja" data-escuchar={JSON.stringify([aPistaJSON(pista)])}>▶ Escuchar</button>}
-        <button type="button" class="chip hidden sm:inline-flex" data-compartir>Compartir</button>
-        <button type="button" class="chip hidden sm:inline-flex" onclick="window.print()">Imprimir</button>
-      </div>
-    </div>
+    <BarraLectura pista={pista && aPistaJSON(pista)} imprimir />
 
     <div class="envoltura mt-12">
       <div class:list={['texto-lectura mx-auto max-w-[62ch]', esVerso ? 'verso' : 'prosa-larga']} data-texto>
@@ -80,20 +68,4 @@ const jsonLd = { '@context': 'https://schema.org', '@type': esVerso ? 'Poem' : '
   <style>
     @media print { header + div[data-controles], nav, footer:not(.lectura footer), #progreso-lectura, #reproductor, a[aria-label="Escríbenos por WhatsApp"], #encabezado { display: none !important; } .texto-lectura { font-size: 13pt !important; } }
   </style>
-  <script>
-    function init() {
-      const root = document.documentElement;
-      const pref = (k: string, d: string) => { try { return localStorage.getItem('lvt-lectura-' + k) || d; } catch { return d; } };
-      const guardar = (k: string, v: string) => { try { localStorage.setItem('lvt-lectura-' + k, v); } catch {} };
-      let tam = Number(pref('tamano', '1.35')), inter = Number(pref('inter', '1.6')), sans = pref('fuente', 'serif') === 'sans';
-      const aplicar = () => { root.style.setProperty('--lectura-tamano', tam + 'rem'); root.style.setProperty('--lectura-interlineado', String(inter)); root.style.setProperty('--lectura-fuente', sans ? 'Inter, system-ui, sans-serif' : '"EB Garamond", Georgia, serif'); document.querySelector('[data-fuente]')?.setAttribute('aria-pressed', String(sans)); };
-      aplicar();
-      document.querySelectorAll<HTMLButtonElement>('[data-tamano]').forEach((b) => b.addEventListener('click', () => { tam = Math.min(2.2, Math.max(1, tam + (b.dataset.tamano === '+' ? 0.1 : -0.1))); guardar('tamano', tam.toFixed(2)); aplicar(); }));
-      document.querySelector('[data-fuente]')?.addEventListener('click', () => { sans = !sans; guardar('fuente', sans ? 'sans' : 'serif'); aplicar(); });
-      document.querySelector('[data-interlineado]')?.addEventListener('click', () => { inter = inter >= 2 ? 1.4 : +(inter + 0.2).toFixed(1); guardar('inter', String(inter)); aplicar(); });
-      document.querySelector<HTMLButtonElement>('[data-compartir]')?.addEventListener('click', async (e) => { const b = e.currentTarget as HTMLButtonElement; try { if (navigator.share) await navigator.share({ title: document.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); b.textContent = 'Copiado'; } } catch {} });
-      document.querySelectorAll<HTMLButtonElement>('[data-escuchar]').forEach((b) => b.addEventListener('click', () => document.dispatchEvent(new CustomEvent('lvt:reproducir', { detail: { lista: JSON.parse(b.dataset.escuchar!), indice: 0 } }))));
-    }
-    document.addEventListener('astro:page-load', init);
-  </script>
 </BaseLayout>

@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Libro3D from '../../../components/sitio/Libro3D.astro';
 import { CORAZON_ABIERTO as C, SECCIONES_CORAZON, POEMAS_CORAZON } from '../../../data/a_corazon_abierto';
-import { personaPorNombre } from '../../../lib/personas';
+import { personaPorNombre, urlPersona } from '../../../lib/personas';
 import { wa, SITIO } from '../../../lib/sitio';
 
 const autora = personaPorNombre(C.autora);
@@ -31,7 +31,7 @@ const jsonLd = {
         <p class="entra mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#f3b5d2] ring-1 ring-white/15" style="--i:1"><span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f3b5d2] opacity-70"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#f3b5d2]"></span></span>{abierta ? 'Poemario · lectura en línea gratuita' : 'Poemario'}</p>
         <h1 class="titular-hero entra mt-6 !text-[clamp(2.8rem,6.4vw,5.6rem)]" style="--i:2">A corazón <em class="!text-[#f3b5d2]">abierto</em></h1>
         <p class="entra mt-3 font-serif text-2xl italic text-white/80" style="--i:3">{C.subtitulo}</p>
-        <a href={autora ? `/autores#${autora.id}` : '#autora'} class="entra group mt-6 inline-flex items-center gap-3" style="--i:3">
+        <a href={autora ? urlPersona(autora) : '#autora'} class="entra group mt-6 inline-flex items-center gap-3" style="--i:3">
           {autora?.foto && <img src={autora.foto} alt="" class="h-11 w-11 rounded-full object-cover object-top ring-2 ring-white/20" width="88" height="88" />}
           <span class="font-display font-bold group-hover:text-[#f3b5d2]">{C.autora}</span>
         </a>
@@ -108,7 +108,7 @@ const jsonLd = {
       <h2 class="titular-l mt-4 max-w-[18ch]">{C.autora}</h2>
       <div class="prosa mt-6">{C.semblanza.map((p) => <p>{p}</p>)}<p>También es pintora: la portada del libro reproduce uno de sus óleos sobre tela.</p></div>
       <div class="mt-6 flex flex-wrap gap-3">
-        {autora && <a href={`/autores#${autora.id}`} class="boton-oscuro">Ver su ficha de socia</a>}
+        {autora && <a href={urlPersona(autora)} class="boton-oscuro">Ver su perfil y sus textos</a>}
         {abierta && <a href={`${C.lector}?p=79`} class="boton-contorno">Leer «Acerca de la autora»</a>}
       </div>
     </div>
