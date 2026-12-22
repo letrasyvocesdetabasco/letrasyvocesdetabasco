@@ -159,7 +159,7 @@
   .campo-oscuro { @apply border-white/15 bg-white/[0.06] text-white placeholder:text-white/40 focus:border-naranja focus:ring-naranja/25; }
 
   /* Lectura: controles tipográficos de la Sala de lectura */
-  .texto-lectura { font-family: var(--lectura-fuente, "EB Garamond", Georgia, serif); font-size: var(--lectura-tamano, 1.35rem); line-height: var(--lectura-interlineado, 1.6); }
+  .texto-lectura { font-family: var(--lectura-fuente, "EB Garamond", Georgia, serif); font-size: var(--lectura-tamano, 1.35rem); line-height: var(--lectura-interlineado, 1.6); overflow-wrap: anywhere; }
   .texto-lectura.verso { white-space: pre-line; }
   .texto-lectura .estrofa + .estrofa { margin-top: 1.5em; }
   .texto-lectura .un-verso { display: block; padding-left: 1.4em; text-indent: -1.4em; }

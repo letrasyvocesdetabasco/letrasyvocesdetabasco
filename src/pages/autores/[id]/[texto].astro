@@ -10,9 +10,9 @@ export function getStaticPaths() { return TEXTOS.map((t) => ({ params: { id: t.a
 const { t } = Astro.props;
 const a = PADRON_AUTORES.find((x) => x.id === t.autor)!;
 const otros = textosDe(a.id).filter((x) => x.slug !== t.slug);
-const jsonLd = { '@context': 'https://schema.org', '@type': t.forma === 'verso' ? 'Poem' : 'ShortStory', name: t.titulo, author: { '@type': 'Person', name: a.nombre, url: new URL(urlPersona(a), SITIO).href }, inLanguage: 'es', isAccessibleForFree: true, copyrightHolder: { '@type': 'Person', name: a.nombre }, url: new URL(urlTexto(t), SITIO).href, wordCount: t.palabras, ...(t.libro && { isPartOf: t.libro }) };
+const jsonLd = { '@context': 'https://schema.org', '@type': t.forma === 'verso' ? 'Poem' : /^(Cuento|Relato)/.test(t.genero) ? 'ShortStory' : 'CreativeWork', name: t.titulo, author: { '@type': 'Person', name: a.nombre, url: new URL(urlPersona(a), SITIO).href }, inLanguage: 'es', isAccessibleForFree: true, copyrightHolder: { '@type': 'Person', name: a.nombre }, url: new URL(urlTexto(t), SITIO).href, wordCount: t.palabras, ...(t.libro && { isPartOf: t.libro }) };
 ---
-<BaseLayout title={`${t.titulo} · ${a.nombre} · Letras y Voces de Tabasco`} description={`«${t.titulo}», ${t.genero.toLowerCase()} de ${a.nombre}. Texto completo para leer en línea en Letras y Voces de Tabasco.`} image={a.foto} tipo="article" jsonLd={jsonLd}>
+<BaseLayout title={`${t.titulo} · ${a.nombre} · Letras y Voces de Tabasco`} description={`«${t.titulo}», ${t.genero.toLowerCase()} de ${a.nombre}, para leer en línea en Letras y Voces de Tabasco.`} image={a.foto} tipo="article" jsonLd={jsonLd}>
   <div id="progreso-lectura"></div>
   <article class="lectura" data-genero={t.forma === 'verso' ? 'lirica' : 'narrativa'}>
     <header class="envoltura pt-10 sm:pt-14">
@@ -35,6 +35,14 @@ const jsonLd = { '@context': 'https://schema.org', '@type': t.forma === 'verso' 
 
     <div class="envoltura mt-12">
       {t.dedicatoria && <p class="mx-auto mb-8 max-w-[62ch] text-right font-serif text-xl italic text-grafito">{t.dedicatoria}</p>}
+      {t.epigrafe && (
+        <blockquote class="mx-auto mb-12 max-w-[62ch]">
+          <div class="ml-auto max-w-[34ch] font-serif text-lg leading-relaxed text-grafito">
+            {t.epigrafe.split(' / ').map((v) => <span class="block">{v}</span>)}
+            {t.epigrafe_de && <cite class="mt-3 block text-base not-italic text-tenue">— {t.epigrafe_de}</cite>}
+          </div>
+        </blockquote>
+      )}
       <div class:list={['texto-lectura mx-auto max-w-[62ch]', t.forma === 'verso' ? 'poema' : 'prosa-larga']} data-texto set:html={aHtml(t)} />
       <footer class="mx-auto mt-14 max-w-[62ch] border-t border-linea pt-6 text-sm text-grafito">
         <p><span class="font-semibold text-tinta">Procedencia:</span> {procedencia(t)}</p>

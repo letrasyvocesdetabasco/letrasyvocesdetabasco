@@ -41,7 +41,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainE
 
   {textos.length > 0 && (
     <section class="envoltura pt-16 sm:pt-24" aria-labelledby="t-textos">
-      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-linea pb-4"><h2 id="t-textos" class="titular-m">Sus textos</h2><p class="text-sm text-tenue">{textos.length === 1 ? 'Completo, para leer en línea' : `${textos.length} textos completos, para leer en línea`}</p></div>
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-linea pb-4"><h2 id="t-textos" class="titular-m">Sus textos</h2><p class="text-sm text-tenue">{textos.length === 1 ? 'Para leer en línea' : `${textos.length} textos para leer en línea`}</p></div>
       <ul class:list={['mt-8 grid gap-4 sm:gap-5', textos.length > 1 && 'md:grid-cols-2', (textos.length === 3 || textos.length > 4) && 'lg:grid-cols-3']}>
         {textos.map((t, k) => (
           <li class="aparece" style={`--i:${k % 3}`}>
