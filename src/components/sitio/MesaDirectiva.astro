@@ -1,0 +1,34 @@
+---
+// Mesa directiva en funciones. El orden y el tamaño siguen el orden del padrón: presidencia, secretaría y tesorería.
+import { MESA_DIRECTIVA, cargo, urlPersona } from '../../lib/personas';
+interface Props { tono?: 'claro' | 'oscuro'; semblanza?: boolean }
+const { tono = 'claro', semblanza = false } = Astro.props;
+const oscuro = tono === 'oscuro';
+const [primera, segunda, ...resto] = MESA_DIRECTIVA;
+const pieza = oscuro ? 'border-white/10 bg-white/[0.04] hover:border-naranja/60' : 'border-linea bg-superficie hover:border-naranja/50 hover:shadow-suave';
+---
+<ul class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-[1fr_1fr_0.62fr] lg:items-start">
+  {[primera, segunda].map((m, i) => (
+    <li id={m.id} class="aparece scroll-mt-28" style={`--i:${i}`}>
+      <a href={urlPersona(m)} class:list={['group block h-full rounded-pieza border p-2.5 transition duration-500 ease-suave hover:-translate-y-1 sm:p-3', pieza]}>
+        <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-hundido sm:aspect-[1/1]"><img src={m.foto} alt={`Retrato de ${m.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-cover object-top transition duration-700 ease-suave group-hover:scale-[1.03] group-hover:grayscale-0" /></span>
+        <span class="block px-1.5 pb-2 pt-4 sm:px-3 sm:pb-3">
+          <span class:list={['block text-[0.7rem] font-bold uppercase tracking-[0.12em] sm:text-xs', oscuro ? 'text-[#F28C50]' : 'text-naranja-tinta']}>{cargo(m)}</span>
+          <span class="mt-1.5 block font-display text-[1.02rem] font-extrabold leading-tight sm:text-2xl">{m.tratamiento} {m.nombre}</span>
+          {semblanza && <span class:list={['mt-3 hidden text-[0.97rem] leading-relaxed sm:block', oscuro ? 'text-white/70' : 'text-grafito']}>{m.semblanza}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+  {resto.map((m) => (
+    <li id={m.id} class="aparece col-span-2 scroll-mt-28 lg:col-span-1" style="--i:2">
+      <a href={urlPersona(m)} class:list={['group flex items-center gap-4 rounded-pieza border p-2.5 transition duration-500 ease-suave sm:p-3 lg:block lg:hover:-translate-y-1', pieza]}>
+        <span class="relative block aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-hundido sm:w-28 lg:w-full"><img src={m.foto} alt={`Retrato de ${m.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-cover object-top transition duration-700 ease-suave group-hover:grayscale-0" /></span>
+        <span class="block lg:px-1.5 lg:pb-2 lg:pt-4">
+          <span class:list={['block text-[0.7rem] font-bold uppercase tracking-[0.12em]', oscuro ? 'text-[#F28C50]' : 'text-naranja-tinta']}>{cargo(m)}</span>
+          <span class="mt-1.5 block font-display text-base font-bold leading-tight lg:text-lg">{m.tratamiento} {m.nombre}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

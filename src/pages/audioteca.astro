@@ -56,7 +56,7 @@ const paises = [...new Set(PISTAS.map((p) => p.pais.split('/').pop()!.split(',')
   <section class="envoltura py-12">
     {[{ t: 'Voces de Letras y Voces', s: 'Lecturas grabadas por los miembros de la Sociedad', ps: lvt }, { t: 'Voces de los autores', s: 'Grabaciones históricas de poetas y narradores leyendo su obra', ps: autores }].filter((g) => g.ps.length).map((g) => (
       <div class="mb-16" data-grupo>
-        <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="titular-m">{g.t}</h2><p class="mt-1 text-sm text-grafito">{g.s}</p></div><span class="text-sm text-tenue numero" data-grupo-n>{g.ps.length} pistas</span></div>
+        <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="titular-m">{g.t}</h2><p class="mt-1 text-sm text-grafito">{g.s}</p></div><span class="text-sm text-tenue numero" data-grupo-n>{g.ps.length} {g.ps.length === 1 ? 'pista' : 'pistas'}</span></div>
         <ol class="mt-6 divide-y divide-linea border-y border-linea">
           {g.ps.map((p) => { const idx = PISTAS.indexOf(p); const a = porId(p.autorId || ''); return (
             <li class="pista scroll-mt-32" id={p.id} data-id={p.id} data-genero={p.esLirica ? 'lirica' : 'narrativa'} data-origen={p.origen === 'miembro_lvt' ? 'lvt' : 'autor'} data-texto={`${p.titulo} ${p.autor} ${p.declamador} ${p.pais}`.toLowerCase()}>
@@ -127,7 +127,7 @@ const paises = [...new Set(PISTAS.map((p) => p.pais.split('/').pop()!.split(',')
       const visibles = () => items.filter((li) => !li.hidden);
       const aplicar = () => { const t = norm(q.value.toLowerCase()); let n = 0;
         items.forEach((li) => { const ok = (!filtro || li.dataset.genero === filtro || li.dataset.origen === filtro) && (!t || norm(li.dataset.texto!).includes(t)); li.hidden = !ok; if (ok) n++; });
-        document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => { const v = g.querySelectorAll('li.pista:not([hidden])').length; g.hidden = v === 0; g.querySelector('[data-grupo-n]')!.textContent = `${v} pistas`; });
+        document.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => { const v = g.querySelectorAll('li.pista:not([hidden])').length; g.hidden = v === 0; g.querySelector('[data-grupo-n]')!.textContent = `${v} ${v === 1 ? 'pista' : 'pistas'}`; });
         document.getElementById('sin')!.classList.toggle('hidden', n > 0);
         document.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filtro))); };
       document.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { filtro = b.dataset.f!; aplicar(); }));

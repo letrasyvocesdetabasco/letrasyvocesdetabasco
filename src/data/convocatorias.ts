@@ -54,7 +54,7 @@ export const RECURSOS_ESCRITORES = [
   {
     nombre: 'Sistema de Apoyos a la Creación (SACPC / FONCA)',
     descripcion: 'Becas Jóvenes Creadores, Sistema Nacional de Creadores de Arte y residencias literarias.',
-    url: 'https://fonca.cultura.gob.mx/',
+    url: 'https://sistemacreacion.cultura.gob.mx/',
     tipo: 'Becas & Estímulos'
   },
   {
@@ -86,7 +86,7 @@ export const CONVOCATORIAS_LVT: ConvocatoriaLVT[] = [
     cierraLargo: 'domingo 31 de enero de 2027 a las 23:59 h',
     abreCorto: '15 dic 2026',
     cierraCorto: '31 ene 2027 · 23:59 h',
-    resumen: 'Narrativa y lírica que vinculen creación literaria y crítica social feminista. Abierta a escritoras de México, América Latina y el extranjero, mayores de 18 años, con textos en español.',
+    resumen: 'Narrativa y lírica que vinculen creación literaria y crítica social feminista. Abierta a escritoras de México, América Latina y el extranjero, mayores de 18 años, con textos en español o en una lengua originaria con su traducción al español.',
     tarjeta: '/assets/convocatorias/mujeres_incandescentes_tarjeta.webp',
     og: '/assets/convocatorias/mujeres_incandescentes_og.jpg',
     pdf: '/convocatorias/Convocatoria_MUJERES_INCANDESCENTES_LVT.pdf',

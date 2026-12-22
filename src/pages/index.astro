@@ -15,7 +15,7 @@ import VideoYouTube from '../components/sitio/VideoYouTube.astro';
 import { VIDEOS_LVT, VIDEOS_RECOMENDADOS, CANAL_YOUTUBE } from '../data/videos';
 import { ANIMALIA, TEXTOS_ANIMALIA, AUTORES_ANIMALIA } from '../data/animalia';
 import LeerEnLinea from '../components/sitio/LeerEnLinea.astro';
-import { MESA_DIRECTIVA, cargo } from '../lib/personas';
+import MesaDirectiva from '../components/sitio/MesaDirectiva.astro';
 import { CONVOCATORIAS_LVT } from '../data/convocatorias';
 import EstadoConvocatoria from '../components/sitio/EstadoConvocatoria.astro';
 
@@ -139,23 +139,23 @@ const areas = [
 
   <!-- TEXTO DEL DÍA + PRÓXIMA SESIÓN DEL TALLER + EFEMÉRIDE + AUDIOTECA -->
   {dia && (
-    <section class="envoltura grid gap-6 py-16 lg:grid-cols-[1.5fr_1fr] sm:py-20">
-      <div class="grid content-start gap-6">
+    <section class="envoltura grid grid-cols-1 gap-6 py-16 lg:grid-cols-[1.5fr_1fr] sm:py-20">
+      <div class="grid min-w-0 grid-cols-1 content-start gap-6">
         <a href={`/sala-de-lectura/${dia.id}`} class="group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-linea bg-superficie p-8 transition duration-500 ease-suave hover:-translate-y-0.5 hover:border-naranja/50 hover:shadow-suave sm:p-10">
           <div>
             <p class="etiqueta">Texto del día · Sala de lectura</p>
             <h2 class="mt-5 font-serif text-3xl font-medium italic leading-tight sm:text-[2.4rem]">{dia.titulo}</h2>
             <p class="mt-5 line-clamp-5 whitespace-pre-line font-serif text-xl leading-relaxed text-grafito">{dia.texto}</p>
           </div>
-          <div class="mt-8 flex items-center gap-4 border-t border-linea pt-5">
+          <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-linea pt-5">
             {autorDia && <img src={autorDia.foto} alt="" class="h-12 w-12 rounded-full object-cover object-top grayscale" loading="lazy" />}
             <div class="min-w-0 flex-1"><p class="font-display font-bold">{dia.autor}</p><p class="truncate text-sm text-tenue">{dia.obra} · {dia.minutosLectura} min</p></div>
-            <span class="font-display text-sm font-bold text-naranja-tinta">Leer completo <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+            <span class="font-display text-sm font-bold text-naranja-tinta max-sm:basis-full">Leer completo <span class="inline-block transition group-hover:translate-x-1">→</span></span>
           </div>
         </a>
         <SesionTaller />
       </div>
-      <div class="grid content-start gap-6">
+      <div class="grid min-w-0 grid-cols-1 content-start gap-6">
         <Efemeride />
         <div class="pieza p-7">
           <div class="flex items-center justify-between"><p class="etiqueta">Audioteca</p><span class="ondas text-naranja" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
@@ -200,13 +200,13 @@ const areas = [
     </div>
     <div class="mt-12 grid gap-5 md:grid-cols-6">
       {areas.map((a, i) => (
-        <a href={a.href} class:list={['tarjeta-foto aparece group block min-h-[22rem] text-white', i === 0 ? 'md:col-span-4 md:min-h-[30rem]' : i === 1 ? 'md:col-span-2 md:min-h-[30rem]' : 'md:col-span-3']} style={`--i:${i}`}>
+        <a href={a.href} class:list={['tarjeta-foto con-texto aparece group block min-h-[22rem] text-white', i === 0 ? 'md:col-span-4 md:min-h-[30rem]' : i === 1 ? 'md:col-span-2 md:min-h-[30rem]' : 'md:col-span-3']} style={`--i:${i}`}>
           <img src={a.img} alt={(a as any).alt ?? ''} loading="lazy" class:list={['grayscale group-hover:grayscale-0', (a as any).pos]} />
           <div class="flex h-full flex-col justify-between p-7 sm:p-8">
             <span class="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur">{a.dato}</span>
             <div>
               <h3 class:list={['font-display font-extrabold leading-[1.02]', i < 2 ? 'text-3xl sm:text-[2.6rem]' : 'text-2xl sm:text-3xl']}>{a.titulo}</h3>
-              <p class="mt-3 max-w-md text-white/80">{a.texto}</p>
+              <p class="mt-3 max-w-md text-white/90">{a.texto}</p>
               <span class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold">Conocer más <span class="transition group-hover:translate-x-1">→</span></span>
             </div>
           </div>
@@ -311,17 +311,8 @@ const areas = [
       <div><p class="etiqueta">Quiénes somos</p><h2 class="titular-l mt-4 max-w-[20ch]">Las personas detrás de la Sociedad</h2></div>
       <a href="/historia#directiva" class="boton-contorno">Mesa directiva e historia</a>
     </div>
-    <ul class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-      {MESA_DIRECTIVA.map((m, i) => (
-        <li class="aparece group" style={`--i:${i}`}>
-          <a href={`/autores#${m.id}`} class="block rounded-pieza border border-linea bg-superficie p-2.5 transition duration-500 ease-suave hover:-translate-y-1 hover:border-naranja/50 hover:shadow-suave">
-            <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-hundido">{m.foto && <img src={m.foto} alt={`Retrato de ${m.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-top group-hover:scale-[1.03] group-hover:grayscale-0" />}</span>
-            <span class="mt-3 block px-1 font-display font-bold leading-tight group-hover:text-naranja-tinta">{m.nombre}</span>
-            <span class="mt-0.5 block px-1 pb-1 text-sm text-tenue">{cargo(m).replace(/ LVT.*$/, '')}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-10 sm:mt-12"><MesaDirectiva semblanza /></div>
+    <p class="mt-8"><a href="/autores" class="enlace">Conoce a todos los autores y lee sus textos →</a></p>
   </section>
 
   <!-- AGENDA -->

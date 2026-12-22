@@ -19,7 +19,7 @@ const lista: { grupo: string; ejemplo?: string; items: string[] }[] = [
   { grupo: 'Tu texto', items: ['Obra estrictamente inédita', 'Tema: Flora de México', 'Narrativa (cuento o ensayo creativo): máximo 2,000 palabras', 'Poesía (verso o prosa poética): máximo equivalente a 5 cuartillas', 'Arial 12, interlineado 1.5, margen estándar', 'Redacción y ortografía impecables'] },
   { grupo: 'Archivo Obra (PDF)', ejemplo: 'LaCeiba_Sagrada.pdf', items: ['Firmado solo con seudónimo'] },
   { grupo: 'Archivo Plica (PDF)', ejemplo: 'Plica_Sagrada.pdf', items: ['Nombre real', 'Seudónimo', 'Teléfono', 'INE', 'Semblanza (máx. 6 líneas)', 'Foto de alta resolución (frente o medio cuerpo, fondo blanco, formato PNG)'] },
-  { grupo: 'El correo', items: [`Dirigido a ${correo}`, 'Asunto exacto: <span class="whitespace-nowrap">NARRATIVA - PLANTAE LITERARIA</span> o <span class="whitespace-nowrap">POESÍA - PLANTAE LITERARIA</span>', 'Los dos archivos PDF adjuntos'] },
+  { grupo: 'El correo', items: [`Dirigido a ${correo.replace('@', '@<wbr>')}`, 'Asunto exacto: <span class="whitespace-nowrap">NARRATIVA - PLANTAE LITERARIA</span> o <span class="whitespace-nowrap">POESÍA - PLANTAE LITERARIA</span>', 'Los dos archivos PDF adjuntos'] },
 ];
 const fechas = [
   { dia: '24', mes: 'dic 2026', titulo: 'Apertura · Nochebuena', detalle: 'Jueves 24 de diciembre de 2026. Abre la recepción de textos.' },
@@ -154,13 +154,13 @@ const textoCompartir = `Convocatoria «PLANTAE LITERARIA», Segunda Antología L
         <p class="mt-3 text-sm text-grafito">Marca cada punto antes de enviar. La lista no se guarda ni se envía: es solo para ti.</p>
         <div class="mt-6 grid gap-7">
           {lista.map((g) => (
-            <fieldset>
+            <fieldset class="min-w-0">
               <legend class="font-display text-lg font-extrabold">{g.grupo}{g.ejemplo && <span class="block font-sans text-sm font-normal italic text-tenue sm:ml-2 sm:inline">Ej.: {g.ejemplo}</span>}</legend>
               <ul class="mt-3 grid gap-2">
                 {g.items.map((t) => (
                   <li><label class="flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 text-[1.02rem] text-grafito transition hover:bg-hundido">
                     <input type="checkbox" class="peer mt-1 h-5 w-5 shrink-0 accent-[#EF7B38]" />
-                    <span class="peer-checked:text-tenue peer-checked:line-through peer-checked:decoration-naranja" set:html={t} />
+                    <span class="min-w-0 [overflow-wrap:anywhere] peer-checked:text-tenue peer-checked:line-through peer-checked:decoration-naranja" set:html={t} />
                   </label></li>
                 ))}
               </ul>

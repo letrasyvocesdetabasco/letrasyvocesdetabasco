@@ -22,10 +22,10 @@ const ejes = [
 ];
 const criterios = ['Calidad y originalidad literarias', 'Singularidad de la voz', 'Desarrollo creativo de los ejes', 'Articulación entre estética y crítica social', 'Diálogo con la diversidad latinoamericana'];
 const lista: { grupo: string; ejemplo?: string; items: string[] }[] = [
-  { grupo: 'Tu texto', items: ['Obra estrictamente inédita, en español', 'Máximo 5 cuartillas (narrativa: cuento; poesía: verso libre o prosa poética)', 'Arial 12, interlineado 1.5, margen estándar', 'Redacción y ortografía impecables', 'Desarrolla al menos uno de los cuatro ejes'] },
+  { grupo: 'Tu texto', items: ['Obra estrictamente inédita, en español', 'Si está en una lengua originaria, va con su traducción al español', 'Máximo 5 cuartillas (narrativa: cuento; poesía: verso libre o prosa poética)', 'Arial 12, interlineado 1.5, margen estándar', 'Redacción y ortografía impecables', 'Desarrolla al menos uno de los cuatro ejes'] },
   { grupo: 'Archivo Obra (PDF)', ejemplo: 'Lumbre_Obra.pdf', items: ['Firmado solo con seudónimo'] },
   { grupo: 'Archivo Plica (PDF)', ejemplo: 'Plica_Lumbre.pdf', items: ['Nombre real', 'Seudónimo', 'Ciudad y país', 'Teléfono', 'Copia de identificación oficial', 'Breve semblanza (máx. 6 líneas)', 'Foto de alta resolución (frente o medio cuerpo, fondo blanco, formato PNG)'] },
-  { grupo: 'El correo', items: [`Dirigido a ${correo}`, 'Asunto exacto: <span class="whitespace-nowrap">NARRATIVA - INCANDESCENTES</span> o <span class="whitespace-nowrap">POESÍA - INCANDESCENTES</span>', 'Los dos archivos PDF adjuntos'] },
+  { grupo: 'El correo', items: [`Dirigido a ${correo.replace('@', '@<wbr>')}`, 'Asunto exacto: <span class="whitespace-nowrap">NARRATIVA - INCANDESCENTES</span> o <span class="whitespace-nowrap">POESÍA - INCANDESCENTES</span>', 'Los dos archivos PDF adjuntos'] },
 ];
 const fechas = [
   { dia: '15', mes: 'dic 2026', titulo: 'Apertura', detalle: 'Martes 15 de diciembre de 2026. Inicia la recepción de obras.' },
@@ -33,7 +33,7 @@ const fechas = [
   { dia: '10', mes: 'feb 2027', titulo: 'Comprobante de pago', detalle: 'Miércoles 10 de febrero de 2027, a más tardar. Únicamente las autoras seleccionadas.' },
   { dia: 'Marzo', mes: '2027', titulo: 'Publicación prevista', detalle: 'Publicación prevista de la antología en marzo de 2027.' },
 ];
-const secciones = [['#ejes', 'Ejes temáticos'], ['#participantes', 'Participantes'], ['#generos', 'Géneros y extensión'], ['#criterios', 'Criterios'], ['#envio', 'Envío y plicas'], ['#fechas', 'Fechas y cuota'], ['#premiacion', 'Premiación'], ['#descargas', 'Descargas']];
+const secciones = [['#ejes', 'Ejes temáticos'], ['#lenguas', 'Lenguas originarias'], ['#participantes', 'Participantes'], ['#generos', 'Géneros y extensión'], ['#criterios', 'Criterios'], ['#envio', 'Envío y plicas'], ['#fechas', 'Fechas y cuota'], ['#premiacion', 'Premiación'], ['#descargas', 'Descargas']];
 const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». Antología feminista de narrativa y lírica latinoamericanas · Edición 2027. Recepción de obras del 15 de diciembre de 2026 al 31 de enero de 2027. Bases:`;
 ---
 <BaseLayout
@@ -49,7 +49,7 @@ const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». A
         <img src="/assets/convocatorias/mujeres_incandescentes_cabecera_movil.webp" width="900" height="472" alt="" fetchpriority="high" class="block h-auto w-full" />
       </picture>
     </div>
-    <div class="envoltura relative pb-14 max-lg:-mt-10 sm:pb-16 lg:pb-20 lg:pt-20 xl:pt-24">
+    <div class="envoltura relative pb-14 max-lg:pt-5 sm:pb-16 lg:pb-20 lg:pt-20 xl:pt-24">
       <nav class="entra flex flex-wrap items-center gap-2 text-xs text-white/55" aria-label="Migas" style="--i:0">
         <a href="/convocatorias/" class="hover:text-white">Convocatorias</a><span>/</span><span>Mujeres incandescentes</span>
       </nav>
@@ -76,6 +76,10 @@ const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». A
             <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-white/55">Envío de obras</dt>
             <dd class="mt-2 break-words text-[0.95rem] font-semibold text-white">{correo}</dd>
             <dd class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#F28C50]">Alcance internacional</dd>
+          </div>
+          <div class="col-span-2">
+            <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-white/55">Lenguas originarias</dt>
+            <dd class="mt-2 max-w-[46ch] text-[0.95rem] leading-relaxed text-white">También puedes enviar tu texto en maya, tsotsil o cualquier otra lengua originaria, con su traducción al español. <a href="#lenguas" class="font-semibold text-[#F28C50] underline decoration-[#F28C50]/40 underline-offset-4 hover:decoration-[#F28C50]">Ver más</a></dd>
           </div>
         </dl>
         <CuentaRegresiva c={c} tono="oscuro" />
@@ -114,12 +118,25 @@ const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». A
     </ol>
   </section>
 
+  <!-- LENGUAS ORIGINARIAS (acuerdo de diciembre de 2026) -->
+  <section id="lenguas" class="envoltura scroll-mt-28 pt-16 sm:pt-20">
+    <div class="papel-fino grid gap-6 border-l-4 !border-l-naranja p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12">
+      <div>
+        <p class="etiqueta">En qué lengua</p>
+        <h2 class="titular-m mt-4">También recibimos textos en lenguas originarias</h2>
+      </div>
+      <div class="prosa">
+        <p>La antología es en español. Quienes escriben en una lengua originaria (maya, tsotsil o cualquier otra) <strong>pueden enviar su texto en esa lengua, acompañado de su traducción al español</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 02 · PARTICIPANTES / 03 · GÉNEROS -->
   <section class="envoltura grid gap-6 pt-16 sm:pt-20 lg:grid-cols-2">
     <article id="participantes" class="pieza p-7 sm:p-9">
       <p class="etiqueta">02 · Participantes</p>
       <h2 class="titular-m mt-4">Escritoras de México, América Latina y el extranjero</h2>
-      <p class="prosa mt-4">Convocatoria de <strong>alcance internacional</strong>, abierta a escritoras de México, América Latina y el extranjero, mayores de 18 años, con textos en español. <strong>La obra participante deberá ser estrictamente inédita.</strong></p>
+      <p class="prosa mt-4">Convocatoria de <strong>alcance internacional</strong>, abierta a escritoras de México, América Latina y el extranjero, mayores de 18 años, con textos en español o en una lengua originaria con su traducción al español. <strong>La obra participante deberá ser estrictamente inédita.</strong></p>
     </article>
     <article id="generos" class="pieza p-7 sm:p-9">
       <p class="etiqueta">03 · Géneros y extensión</p>
@@ -175,7 +192,7 @@ const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». A
         </div>
         <p class="prosa mt-6">Adjuntar dos archivos PDF para garantizar imparcialidad:</p>
         <ol class="mt-4 grid gap-3 text-lg text-grafito">
-          <li class="pieza p-5"><strong class="text-tinta">1. Archivo Obra:</strong> Firmado solo con seudónimo. Ej.: <em>Lumbre_Obra.pdf</em>.</li>
+          <li class="pieza p-5"><strong class="text-tinta">1. Archivo Obra:</strong> Firmado solo con seudónimo. Si tu texto está en una lengua originaria, incluye aquí también su traducción al español. Ej.: <em>Lumbre_Obra.pdf</em>.</li>
           <li class="pieza p-5"><strong class="text-tinta">2. Archivo Plica:</strong> Nombre real, seudónimo, ciudad y país, teléfono, copia de identificación oficial, breve semblanza (<strong class="text-tinta">máx. 6 líneas</strong>) y <strong class="text-tinta">foto de alta resolución</strong> (frente o medio cuerpo, fondo blanco, formato PNG). Ej.: <em>Plica_Lumbre.pdf</em>.</li>
         </ol>
       </div>
@@ -184,13 +201,13 @@ const textoCompartir = `Convocatoria internacional «MUJERES INCANDESCENTES». A
         <p class="mt-3 text-sm text-grafito">Marca cada punto antes de enviar. La lista no se guarda ni se envía: es solo para ti.</p>
         <div class="mt-6 grid gap-7">
           {lista.map((g) => (
-            <fieldset>
+            <fieldset class="min-w-0">
               <legend class="font-display text-lg font-extrabold">{g.grupo}{g.ejemplo && <span class="block font-sans text-sm font-normal italic text-tenue sm:ml-2 sm:inline">Ej.: {g.ejemplo}</span>}</legend>
               <ul class="mt-3 grid gap-2">
                 {g.items.map((t) => (
                   <li><label class="flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5 text-[1.02rem] text-grafito transition hover:bg-hundido">
                     <input type="checkbox" class="peer mt-1 h-5 w-5 shrink-0 accent-[#EF7B38]" />
-                    <span class="peer-checked:text-tenue peer-checked:line-through peer-checked:decoration-naranja" set:html={t} />
+                    <span class="min-w-0 [overflow-wrap:anywhere] peer-checked:text-tenue peer-checked:line-through peer-checked:decoration-naranja" set:html={t} />
                   </label></li>
                 ))}
               </ul>

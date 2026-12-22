@@ -15,6 +15,16 @@ export interface Autor {
   obraRepresentativa: string;
   antologiasParticipadas: string[];
   destacado?: boolean;
+  /** Trabajos publicados en revistas, sitios u otros medios: se enlazan, no se reproducen. */
+  publicaciones?: Publicacion[];
+}
+
+export interface Publicacion {
+  titulo: string;
+  /** Coautores, revista, volumen, páginas y año. */
+  referencia: string;
+  resumen?: string;
+  enlaces: { texto: string; url: string }[];
 }
 
 export const PADRON_AUTORES: Autor[] = [
@@ -32,7 +42,7 @@ export const PADRON_AUTORES: Autor[] = [
     generoPrincipal: 'Narrativa',
     semblanza: 'Físico, escritor y editor. Presidente de la Sociedad de Escritores «Letras y Voces de Tabasco», A.C. Compilador y diseñador editorial general de «Animalia Literaria».',
     obraRepresentativa: '«Animalia Literaria» (Compilación & Cuento)',
-    antologiasParticipadas: ['Animalia Literaria', 'Memoria Narrativa y Fotográfica LVT'],
+    antologiasParticipadas: ['Animalia Literaria', 'El arte de ser (hacer) LiteArte', 'Caminar sobre raíces', 'Memoria Narrativa y Fotográfica LVT'],
     destacado: true
   },
   {
@@ -54,7 +64,7 @@ export const PADRON_AUTORES: Autor[] = [
     foto: '/assets/personas/ana-laura-hernandez-jimenez.webp',
     nombre: 'Ana Laura Hernández Jiménez',
     tratamiento: 'Mtra.',
-    rolGremial: 'Tesorera Institucional LVT (2026–2029) · Compiladora y Ensayista',
+    rolGremial: 'Tesorera LVT (2026–2029) · Compiladora y Ensayista',
     esMesaDirectiva: true,
     categoria: 'Mesa Directiva & Órganos Colegiados',
     generoPrincipal: 'Ensayo',
@@ -68,9 +78,9 @@ export const PADRON_AUTORES: Autor[] = [
     foto: '/assets/personas/liliana-chuzeville-cordoba.webp',
     nombre: 'Liliana Chuzeville Córdoba',
     tratamiento: 'Dra.',
-    rolGremial: 'Comisión de Honor y Justicia LVT · Delegada Emérita LVT · Dir. General EEJG',
-    esMesaDirectiva: true,
-    categoria: 'Mesa Directiva & Órganos Colegiados',
+    rolGremial: 'Directora de la Escuela «José Gorostiza» · Expresidenta LVT · Comisión de Honor y Justicia · Delegada Emérita LVT',
+    esMesaDirectiva: false,
+    categoria: 'Socios Activos & Colaboradores',
     generoPrincipal: 'Narrativa',
     semblanza: 'Doctora en Criminología, Expresidenta de LVT, titular de la Comisión de Honor y Justicia, Delegada Emérita de la Sociedad de Escritores y Directora General de la Escuela de Escritores «José Gorostiza». Distinguida con las «Palmas de Oro» y «México en tus manos».',
     obraRepresentativa: '«Viaje entre cuentos y canciones»',
@@ -82,11 +92,11 @@ export const PADRON_AUTORES: Autor[] = [
     foto: '/assets/personas/pragedis-hernandez-garcia.webp',
     nombre: 'Pragedis Hernández García',
     tratamiento: 'Mtra.',
-    rolGremial: 'Comisión de Honor y Justicia LVT · Expresidenta LVT · Poeta Yokot’an',
-    esMesaDirectiva: true,
-    categoria: 'Mesa Directiva & Órganos Colegiados',
+    rolGremial: 'Expresidenta LVT (2022–2026)',
+    esMesaDirectiva: false,
+    categoria: 'Expresidentes & Fundadores Históricos',
     generoPrincipal: 'Multidisciplinario',
-    semblanza: 'Originaria de Tamulté de las Sabanas. Expresidenta de LVT e integrante de la Comisión de Honor y Justicia. Maestra en Innovación Educativa, cuentacuentos y promotora cultural. Compiladora de «Tardes Tabasqueñas» y «La Mujer en el Siglo XXI».',
+    semblanza: 'Originaria de Tamulté de las Sabanas. Expresidenta de LVT. Maestra en Innovación Educativa, cuentacuentos y promotora cultural. Compiladora de «Tardes Tabasqueñas» y «La Mujer en el Siglo XXI».',
     obraRepresentativa: '«Oda a la mujer en el siglo XXI»',
     antologiasParticipadas: ['Tardes Tabasqueñas de Ópalos y Topacios', 'La Mujer en el Siglo XXI', 'Animalia Literaria', 'Escuela con sus plumas de ceiba'],
     destacado: true
@@ -121,7 +131,14 @@ export const PADRON_AUTORES: Autor[] = [
     semblanza: 'Doctora en Ciencias Administrativas (SNI I), catedrática investigadora y socia de LVT. Autora del poemario «A corazón abierto», con cuyas pinturas al óleo ilustra sus propias publicaciones y exposiciones visuales.',
     obraRepresentativa: '«A corazón abierto» (Poemario)',
     antologiasParticipadas: ['A corazón abierto', 'Animalia Literaria', 'La Mujer en el Siglo XXI'],
-    destacado: true
+    destacado: true,
+    publicaciones: [
+      {
+        titulo: 'A corazón abierto',
+        referencia: 'Poemario ilustrado con sus propias pinturas al óleo.',
+        enlaces: [{ texto: 'Leer el libro en línea', url: '/publicaciones/a-corazon-abierto' }],
+      },
+    ],
   },
   {
     id: 'paulina-pineda',
@@ -165,6 +182,23 @@ export const PADRON_AUTORES: Autor[] = [
     semblanza: 'Licenciado en Física por la Universidad Juárez Autónoma de Tabasco, con estudios de Maestría en Ciencias. Escribe divulgación científica; sus temas son la teoría cuántica de campos, la relatividad general y la mecánica clásica, y es aficionado al estudio de la música académica. Socio de LVT desde 2026.',
     obraRepresentativa: '«Singular Lagrangians and the Faddeev-Jackiw Formalism in Classical Mechanics» (International Journal of Theoretical Physics, 2024)',
     antologiasParticipadas: [],
+    publicaciones: [
+      {
+        titulo: 'Singular Lagrangians and the Faddeev-Jackiw Formalism in Classical Mechanics',
+        referencia: 'Con J. M. Paulin-Fuentes y J. M. Cabrera. International Journal of Theoretical Physics, vol. 63, artículo 111 (2024). En inglés.',
+        resumen: 'Artículo sobre los lagrangianos singulares de la mecánica clásica, estudiados con el formalismo de Faddeev y Jackiw.',
+        enlaces: [
+          { texto: 'Leer la versión de acceso libre', url: 'https://arxiv.org/abs/2311.09407' },
+          { texto: 'Ver en la revista', url: 'https://doi.org/10.1007/s10773-024-05626-7' },
+        ],
+      },
+      {
+        titulo: 'Deducción de las ecuaciones de Maxwell mediante la prueba de Feynman-Dayson y su generalización relativista',
+        referencia: 'Con Arias-Jiménez, Manuel-Cabrera y Paulin Fuentes. Journal of Basic Sciences (UJAT), vol. 11, núm. 32, págs. 52–67 (septiembre–diciembre de 2025).',
+        resumen: 'Llega a las ecuaciones de Maxwell, las leyes de la electricidad y el magnetismo, por el camino de Feynman, y extiende el resultado al caso relativista.',
+        enlaces: [{ texto: 'Leer en la revista', url: 'https://revistajobs.ujat.mx/jobs/en/article/view/6637' }],
+      },
+    ],
   },
   {
     id: 'edgar-luis-luna-hernandez',
@@ -178,6 +212,14 @@ export const PADRON_AUTORES: Autor[] = [
     semblanza: 'Licenciado en Física y pasante de la Maestría en Ciencias Matemáticas por la Universidad Juárez Autónoma de Tabasco. Físico, investigador y docente; elabora material didáctico de física y matemáticas y cultiva la literatura científica, la divulgación y el ensayo académico. Socio de LVT desde 2026.',
     obraRepresentativa: '«The free fall in three physics theories» (coautor; Revista Mexicana de Física E, 2024)',
     antologiasParticipadas: [],
+    publicaciones: [
+      {
+        titulo: 'The free fall in three physics theories',
+        referencia: 'Con J. A. Bernal Arroyo y L. E. Ramón Pedrero. Revista Mexicana de Física E, vol. 21, núm. 1, artículo 010214 (2024). En inglés.',
+        resumen: 'Compara la caída libre de un cuerpo en tres teorías: la mecánica clásica, la relativista y la cuántica.',
+        enlaces: [{ texto: 'Leer en la revista', url: 'https://rmf.smf.mx/ojs/index.php/rmf-e/article/view/6983' }],
+      },
+    ],
   },
   {
     id: 'natalia-morales-sosa',
@@ -190,7 +232,7 @@ export const PADRON_AUTORES: Autor[] = [
     generoPrincipal: 'Narrativa',
     semblanza: 'Originaria de Cárdenas, Tabasco. Licenciada en Idiomas por la Universidad Juárez Autónoma de Tabasco, con Maestría en Docencia y Educación en Valores y estudios de Doctorado en Educación. Trabaja en la Secretaría de Educación. Socia de LVT desde 2026.',
     obraRepresentativa: '«Mi dulce Caramelo» (cuento, en Animalia Literaria)',
-    antologiasParticipadas: ['Animalia Literaria'],
+    antologiasParticipadas: ['Animalia Literaria', 'Tardes Tabasqueñas de Ópalos y Topacios'],
   },
   {
     id: 'cecilia-lezama-sarmiento',
@@ -226,6 +268,13 @@ export const PADRON_AUTORES: Autor[] = [
     semblanza: 'Profesor normalista y licenciado en Psicología Educativa por la Escuela Normal Superior de México; docente de primaria, bachillerato y educación superior, en retiro desde 2010. Fue jefe de redacción de la revista «Nexo Pedagógico» y colaborador de los diarios «Tabasco Hoy» y «Presente». Difunde contenidos literarios en su página «Nexos Literarios». Socio de LVT desde 2026.',
     obraRepresentativa: '',
     antologiasParticipadas: [],
+    publicaciones: [
+      {
+        titulo: 'Nexos Literarios',
+        referencia: 'Página personal de contenidos literarios.',
+        enlaces: [{ texto: 'Visitar la página', url: 'https://sites.google.com/view/nexosliterios/inicio' }],
+      },
+    ],
   },
 
   // =========================================================================
@@ -262,13 +311,13 @@ export const PADRON_AUTORES: Autor[] = [
     foto: '/assets/personas/rebeca-diaz-suarez.webp',
     nombre: 'Rebeca Díaz Suárez',
     tratamiento: 'Dra.',
-    rolGremial: 'Expresidenta LVT (2013–2016) · Coordinación de Admisiones EEJG',
+    rolGremial: 'Expresidenta LVT (2013–2016)',
     esMesaDirectiva: false,
     categoria: 'Expresidentes & Fundadores Históricos',
     generoPrincipal: 'Poesía',
     semblanza: 'Doctora, expresidenta de la Sociedad de Escritores Letras y Voces de Tabasco, A.C., Coordinadora de Admisiones de la Escuela de Escritores «José Gorostiza» (EEJG), catedrática y formadora de generaciones literarias en el Sureste de México.',
     obraRepresentativa: '«Mujer en 3D»',
-    antologiasParticipadas: ['La Mujer en el Siglo XXI', 'Memorias Líricas LVT', 'Proyecto Babel', 'Animalia Literaria'],
+    antologiasParticipadas: ['La Mujer en el Siglo XXI', 'Memorias Líricas LVT', 'Proyecto Babel'],
     destacado: true
   },
   {

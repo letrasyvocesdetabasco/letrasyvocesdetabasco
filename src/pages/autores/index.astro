@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Portada from '../../components/sitio/Portada.astro';
+import MesaDirectiva from '../../components/sitio/MesaDirectiva.astro';
+import { PADRON_AUTORES as A, type Autor } from '../../data/autores';
+import { SOCIOS, iniciales, cargo, urlPersona } from '../../lib/personas';
+import { TEXTOS, textosDe } from '../../lib/textos';
+
+const socios = SOCIOS.filter((a) => !a.esMesaDirectiva);
+// Las dos presidencias anteriores comparten ficha, bajo el nombre de la primera.
+const ANTERIOR = 'pragedis-hernandez-garcia', COMPARTE = 'eli-manuel-austria-hernandez';
+const historicos = A.filter((a) => a.categoria === 'Expresidentes & Fundadores Históricos' && a.id !== ANTERIOR);
+const cuenta = (a: Autor) => { const t = textosDe(a.id).length, p = a.publicaciones?.length ?? 0; return t ? `Leer ${t} ${t === 1 ? 'texto' : 'textos'}` : p ? `${p} ${p === 1 ? 'publicación' : 'publicaciones'}` : 'Ver perfil'; };
+const conTextos = new Set(TEXTOS.map((t) => t.autor)).size;
+---
+<BaseLayout title="Autores · Letras y Voces de Tabasco" description={`Perfiles de los socios de la Sociedad de Escritores Letras y Voces de Tabasco, con ${TEXTOS.length} cuentos, poemas y relatos para leer en línea, y la memoria de sus fundadores.`}>
+  <Portada etiqueta="Autores" titulo="Quienes escriben con nosotros" entradilla={`Cada integrante de la Sociedad tiene aquí su espacio. Entra a un perfil para conocer su obra: hay ${TEXTOS.length} cuentos, poemas y relatos de ${conTextos} autores para leer completos.`} />
+
+  <section class="envoltura pb-14 sm:pb-20" aria-labelledby="t-mesa">
+    <h2 id="t-mesa" class="titular-m border-b border-linea pb-4">Mesa directiva 2026–2029</h2>
+    <div class="mt-8"><MesaDirectiva semblanza /></div>
+  </section>
+
+  <section class="bg-hundido py-14 sm:py-20" aria-labelledby="t-socios">
+    <div class="envoltura">
+      <h2 id="t-socios" class="titular-m border-b border-linea pb-4">Socias y socios</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+        {socios.map((a, i) => (
+          <li id={a.id} class="aparece scroll-mt-28" style={`--i:${i % 4}`}>
+            <a href={urlPersona(a)} class="group flex h-full flex-col rounded-pieza border border-linea bg-superficie p-2.5 transition duration-500 ease-suave hover:-translate-y-1 hover:border-naranja/50 hover:shadow-suave">
+              {a.foto
+                ? <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-hundido"><img src={a.foto} alt={`Retrato de ${a.nombre}`} loading="lazy" width="600" height="750" class="retrato absolute inset-0 h-full w-full object-cover object-top transition duration-700 ease-suave group-hover:scale-[1.03] group-hover:grayscale-0" /></span>
+                : <span class="grid aspect-[4/5] place-items-center rounded-xl bg-carbon font-display text-4xl font-extrabold text-white/90 sm:text-5xl" aria-hidden="true">{iniciales(a.nombre)}</span>}
+              <span class="flex flex-1 flex-col px-1.5 pb-1.5 pt-3.5">
+                <span class="font-display text-[0.98rem] font-bold leading-tight group-hover:text-naranja-tinta sm:text-lg">{a.nombre}</span>
+                <span class="mt-1 text-[0.82rem] leading-snug text-tenue sm:text-sm">{(a.rolGremial.startsWith('Soci') ? a.rolGremial.split('·')[1]?.trim() : cargo(a)) || cargo(a)}</span>
+                <span class="mt-auto pt-3 font-display text-[0.82rem] font-bold text-naranja-tinta sm:text-sm">{cuenta(a)} <span class="inline-block transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        ))}
+        <li class="aparece">
+          <a href="/contacto?asunto=Textos+para+mi+perfil" class="flex h-full flex-col justify-between gap-6 rounded-pieza bg-carbon p-4 text-white sm:p-6 transition duration-500 ease-suave hover:-translate-y-1">
+            <span class="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white/70 sm:text-xs">¿Eres socia o socio?</span>
+            <span><span class="block font-display text-xl font-extrabold leading-tight sm:text-2xl">Tus textos también van aquí</span><span class="mt-3 hidden text-[0.95rem] leading-relaxed text-white/75 sm:block">Mándanos los que quieras mostrar en tu perfil, con un retrato reciente y unas líneas sobre tu obra.</span></span>
+            <span class="font-display text-sm font-bold text-[#F28C50]">Enviar mis textos →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="envoltura py-14 sm:py-20" aria-labelledby="t-historia">
+    <h2 id="t-historia" class="titular-m border-b border-linea pb-4">Fundadores y expresidentes</h2>
+    <ul class="mt-4 grid md:grid-cols-2 md:gap-x-12">
+      {historicos.map((a) => (
+        <li id={a.id} class="flex scroll-mt-28 gap-4 border-b border-linea py-6 sm:gap-5">
+          {a.foto
+            ? <span class="relative block h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-hundido"><img src={a.foto} alt={`Retrato de ${a.nombre}`} loading="lazy" width="300" height="375" class="retrato absolute inset-0 h-full w-full object-cover object-top" /></span>
+            : <span class="grid h-20 w-16 shrink-0 place-items-center rounded-xl bg-hundido font-display text-lg font-extrabold text-grafito" aria-hidden="true">{iniciales(a.nombre)}</span>}
+          {a.id === COMPARTE ? (
+            <div class="min-w-0" id={ANTERIOR}>
+              <h3 class="font-display text-lg font-bold leading-tight">Elí Manuel Austria Hernández y Pragedis Hernández García</h3>
+              <p class="mt-1 text-sm font-semibold text-naranja-tinta">Presidencias de 2016 a 2026</p>
+              <p class="mt-2 text-[0.96rem] text-grafito">Compiladores de la antología «Tardes Tabasqueñas de Ópalos y Topacios» (2025). La Mtra. Pragedis Hernández García ocupó la presidencia de 2022 a 2026, antes de la mesa directiva actual.</p>
+            </div>
+          ) : (
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-bold leading-tight">{a.tratamiento ? `${a.tratamiento} ` : ''}{a.nombre}</h3>
+              <p class="mt-1 text-sm font-semibold text-naranja-tinta">{a.rolGremial}</p>
+              <p class="mt-2 text-[0.96rem] text-grafito">{a.semblanza}</p>
+              {a.obraRepresentativa && <p class="mt-2 text-sm"><span class="text-tenue">Obra:</span> <span class="voz">{a.obraRepresentativa}</span></p>}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8"><a href="/historia" class="enlace">Conoce la historia de la Sociedad →</a></p>
+  </section>
+</BaseLayout>

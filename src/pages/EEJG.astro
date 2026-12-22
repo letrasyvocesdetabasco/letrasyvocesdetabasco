@@ -31,7 +31,7 @@ const waEscuela = (t: string) => `https://wa.me/${E.contactoDirecto.telefonosCle
       <p class="etiqueta">La escuela</p>
       <h2 class="titular-l mt-4">Creada por escritores, para escritores</h2>
       <p class="prosa mt-5">{E.mision}</p>
-      <p class="prosa mt-4">Fundada en {E.fechaFundacion.toLowerCase()} por el {E.primerDirector}.</p>
+      <p class="prosa mt-4">Fundada en {E.fechaFundacion.replace('Septiembre', 'septiembre').replace('Bienio', 'bienio')} por el {E.primerDirector}.</p>
     </div>
     <div class="grid gap-4">
       <p class="etiqueta">Beneficios de la alianza con la UJAT</p>
