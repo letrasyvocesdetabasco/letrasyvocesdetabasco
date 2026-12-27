@@ -2440,7 +2440,7 @@ export const ESCRITORES_NUEVOS: EscritorNuevo[] = [
   "dominioPublico": false,
   "citas": [
    {
-    "texto": "Busca la profundidad de las cosas; hasta ahí nunca logra descender la ironía",
+    "texto": "Busque la profundidad de las cosas: hasta allí nunca logra descender la ironía",
     "obra": "Cartas a un joven poeta (1929, edición póstuma)",
     "url": "https://es.wikiquote.org/wiki/Rainer_Maria_Rilke"
    },
