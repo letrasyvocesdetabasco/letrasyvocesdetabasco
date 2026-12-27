@@ -8,7 +8,6 @@ export const RIFA = {
   sorteo: D.sorteo_institucion as string,
   fecha: D.sorteo_fecha as string,
   mecanica: D.sorteo_mecanica as string,
-  banco: D.datos_bancarios as { institucion: string; beneficiario: string; clabe: string; concepto_sugerido?: string },
   premios: (D.premios || []) as any[],
 };
 export function boletos() {
