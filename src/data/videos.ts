@@ -32,6 +32,22 @@ export interface VideoLVT {
 
 export const VIDEOS_LVT: VideoLVT[] = [
   {
+    id: 'RcGnUDlR5Y8',
+    titulo: 'A una libélula',
+    serie: 'Animalia Literaria',
+    formato: 'Poema animado',
+    genero: 'lirica',
+    obra: '«A una libélula», poema publicado en la antología «Animalia Literaria»',
+    autorObra: 'Nadya Vanessa Ortiz Moya',
+    duracionSegundos: 96,
+    publicado: '2026-12-29',
+    realizacion: 'Una producción de Letras y Voces de Tabasco, A.C. Narración con voz generada por inteligencia artificial',
+    sinopsis: '«Ojitos curiosos me miran atentos, / canicas tornasol que cortan mi aliento.» Una libélula se posa, mira de frente y, por un instante, el mundo se detiene.',
+    descripcion: 'Poema de Nadya Vanessa Ortiz Moya, publicado en la antología «Animalia Literaria», llevado a la animación en minuto y medio.',
+    miniatura: '/assets/videos/RcGnUDlR5Y8.webp',
+    miniaturaChica: '/assets/videos/RcGnUDlR5Y8_640.webp',
+  },
+  {
     id: 'IIZoSVpLN7M',
     titulo: 'Accidente Desafortunado',
     serie: 'Cortometraje animado',

@@ -96,7 +96,7 @@ const paises = [...new Set(PISTAS.map((p) => p.pais.split('/').pop()!.split(',')
   <section class="envoltura mb-10">
     <a href="/videos" class="group relative isolate grid overflow-hidden rounded-[1.75rem] bg-noche text-white lg:grid-cols-[1fr_1.1fr]">
       <div class="relative min-h-[14rem] overflow-hidden lg:min-h-full">
-        <img src={VIDEOS_LVT[1].miniaturaChica} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-suave group-hover:scale-105" />
+        <img src={VIDEOS_LVT.find((v) => v.id === '2DC8OTKaFss')!.miniaturaChica} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-suave group-hover:scale-105" />
         <span class="absolute inset-0 bg-gradient-to-r from-transparent to-noche/80"></span>
         <span class="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-naranja shadow-naranja transition duration-500 group-hover:scale-110"><svg class="h-6 w-6 translate-x-[2px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
       </div>
